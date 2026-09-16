@@ -14,6 +14,14 @@ export const YEAR_LIST = ["전체", "11기","10기","9기", "8기", "7기", "6�
 
 // 예시로 언리얼 스터디 항목을 배열 형태로 변경
 export const ACTIVITY_LIST: Activity[] = [
+    {
+    id: "55",
+    title: "베터그라운드 멘토링 데이 2차",
+    type: "행사",
+    year: "11기",
+    date: "2026.09.13",
+    description: "베터그라운드 멘토링",
+  },
   {
     id: "54",
     title: "개강총회",
