@@ -17,7 +17,7 @@ export const ACTIVITY_LIST: Activity[] = [
   {
     id: "58",
     title: "홍대 교류회",
-    type: "행사",
+    type: "친목활동",
     year: "11기",
     date: "2026.10.09",
     description: "홍대 게임 제작 동아리와 교류회 진행",
@@ -25,7 +25,7 @@ export const ACTIVITY_LIST: Activity[] = [
   {
     id: "57",
     title: "학기프로젝트 네트워킹 데이",
-    type: "행사",
+    type: "세미나",
     year: "11기",
     date: "2026.10.02",
     description: "학기프로젝트 팀 빌딩 및 설명",
@@ -41,7 +41,7 @@ export const ACTIVITY_LIST: Activity[] = [
     {
     id: "55",
     title: "베터그라운드 멘토링 데이 2차",
-    type: "행사",
+    type: "기타",
     year: "11기",
     date: "2026.09.13",
     description: "베터그라운드 멘토링",
@@ -49,7 +49,7 @@ export const ACTIVITY_LIST: Activity[] = [
   {
     id: "54",
     title: "개강총회",
-    type: "행사",
+    type: "세미나",
     year: "11기",
     date: "2026.09.11",
     description: "개강총회 및 뒷풀이",
