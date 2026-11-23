@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- Draft images require the session cookie. */
 import type { FormEvent } from "react";
+import { Fragment } from "react";
 import { adminImageURL } from "@/lib/admin/media-url";
 import type { SiteInfo, Sponsor } from "@/lib/admin/types";
 import type { AdminImageUpload } from "./editor-types";
@@ -24,6 +25,14 @@ export function SiteInfoEditor({
   onUpload: AdminImageUpload;
 }) {
   const readOnly = busy || Boolean(published);
+  function updateHomeStat(index: number, patch: Partial<SiteInfo["homeStats"][number]>) {
+    onChange({
+      ...value,
+      homeStats: value.homeStats.map((stat, position) =>
+        position === index ? { ...stat, ...patch } : stat,
+      ),
+    });
+  }
   function updateSponsor(id: string, patch: Partial<Sponsor>) {
     onChange({
       ...value,
@@ -70,6 +79,11 @@ export function SiteInfoEditor({
                 <dt>회장 링크</dt><dd>{published.president.url || "—"}</dd>
                 <dt>공개 문의 이메일</dt><dd>{published.email}</dd>
                 <dt>지원하기 링크</dt><dd>{published.applicationURL}</dd>
+                {published.homeStats.map(({ label, value }, index) => (
+                  <Fragment key={index}>
+                    <dt>{label}</dt><dd>{value}</dd>
+                  </Fragment>
+                ))}
               </dl>
               {published.sponsors.length > 0 && (
                 <ul>
@@ -134,6 +148,33 @@ export function SiteInfoEditor({
             />
           </label>
         </fieldset>
+        {value.homeStats.length > 0 && (
+          <fieldset disabled={readOnly}>
+            <legend>홈 통계 카드</legend>
+            {value.homeStats.map((stat, index) => (
+              <div className="admin-field-row" key={index}>
+                <label className="admin-field">
+                  {index + 1}번 카드 제목
+                  <input
+                    required
+                    maxLength={200}
+                    value={stat.label}
+                    onChange={(event) => updateHomeStat(index, { label: event.target.value })}
+                  />
+                </label>
+                <label className="admin-field">
+                  {index + 1}번 카드 표시값
+                  <input
+                    required
+                    maxLength={200}
+                    value={stat.value}
+                    onChange={(event) => updateHomeStat(index, { value: event.target.value })}
+                  />
+                </label>
+              </div>
+            ))}
+          </fieldset>
+        )}
         <fieldset disabled={readOnly}>
           <legend>후원사</legend>
           <div className="admin-sponsors-toolbar">

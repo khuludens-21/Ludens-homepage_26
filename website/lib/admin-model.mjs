@@ -79,6 +79,7 @@ export const siteInfoSchema = z.object({
       const address = new URL(value);
       return !address.username && !address.password;
     }),
+  homeStats: z.array(z.object({ label: short, value: short })).optional(),
 });
 const date = z
   .string()
@@ -399,17 +400,16 @@ export function readSiteInfo(source, draft = {}) {
         ({ id, name, url, web_image, width, height, suggested_surface }),
     ),
     applicationURL: content.application.url,
+    homeStats: (source.settings.home_stats ?? []).map(({ label, value }) => ({ label, value })),
     ...draft,
   };
 }
 export function siteInfoHasConflict(state, source) {
   const saved = state.siteInfo;
   if (!saved) return false;
-  const { applicationURL, ...legacyInfo } = readSiteInfo(source);
-  // Drafts saved before the link was editable only hashed the original fields.
-  const baseline = Object.hasOwn(saved.draft, "applicationURL")
-    ? { ...legacyInfo, applicationURL }
-    : legacyInfo;
+  // Older drafts only hashed the fields that were editable at the time.
+  const baseline = Object.fromEntries(Object.entries(readSiteInfo(source))
+    .filter(([key]) => Object.hasOwn(saved.draft, key)));
   return saved.baseline !== digest(baseline);
 }
 export function saveSiteInfo(state, source, input) {
@@ -417,14 +417,22 @@ export function saveSiteInfo(state, source, input) {
   if (!parsed.success) {
     if (parsed.error.issues.some(({ path }) => path[0] === "applicationURL"))
       throw new AdminError("지원하기 링크를 확인하세요. https://로 시작하는 주소를 입력해야 합니다.");
+    if (parsed.error.issues.some(({ path }) => path[0] === "homeStats"))
+      throw new AdminError("홈 통계 카드의 제목과 표시값을 입력하세요.");
     throw new AdminError("회장 이름과 링크, 문의 이메일, 후원사 이름·웹 주소·로고를 확인하세요.");
   }
-  const baseline = digest(readSiteInfo(source));
-  if (digest(parsed.data) === baseline) delete state.siteInfo;
+  const published = readSiteInfo(source);
+  // An editor tab opened before deployment does not send the new field.
+  const homeStats = parsed.data.homeStats ?? state.siteInfo?.draft.homeStats ?? published.homeStats;
+  if (homeStats.length !== published.homeStats.length)
+    throw new AdminError("홈 통계 카드 개수를 확인하세요.");
+  const draft = { ...parsed.data, homeStats };
+  const baseline = digest(published);
+  if (digest(draft) === baseline) delete state.siteInfo;
   else {
     if (siteInfoHasConflict(state, source))
       throw new AdminError("공개 사이트 정보가 변경됐습니다. 목록을 새로 불러온 후 사이트 정보에서 최신 공개본을 확인하세요.", 409);
-    state.siteInfo = { baseline, draft: parsed.data };
+    state.siteInfo = { baseline, draft };
   }
 }
 export function saveHeroImages(state, settings, input, area = "hero") {
@@ -655,6 +663,12 @@ export function publishedContent(workspace, source, plan = planWorkspace(workspa
     settings: {
       ...source.settings,
       featured_projects: featured,
+      ...(siteInfo?.homeStats.length && {
+        home_stats: siteInfo.homeStats.map((stat, index) => ({
+          ...source.settings.home_stats?.[index],
+          ...stat,
+        })),
+      }),
       ...Object.fromEntries(photoGroups
         .filter(({ draft, key }) => state[draft] && !conflicts.has(key))
         .map(({ draft, setting }) => [setting, state[draft]])),

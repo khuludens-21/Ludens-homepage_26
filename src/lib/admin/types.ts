@@ -66,6 +66,7 @@ export type SiteInfo = {
   email: string;
   sponsors: Sponsor[];
   applicationURL: string;
+  homeStats: { label: string; value: string }[];
 };
 export type WorkspaceConflict = { key: string; title: string; missingMedia?: string[] };
 export type Workspace = {

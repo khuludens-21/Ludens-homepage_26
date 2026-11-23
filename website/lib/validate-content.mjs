@@ -89,6 +89,7 @@ export function validateContent(data, {root = process.cwd(), fileExists = exists
     for (const link of a.externalLinks || []) url(typeof link === 'string' ? link : link.url, `${a.id}/externalLinks`);
   }
   url(data.settings.site_url, 'site_url');
+  requireValue(siteInfoSchema.shape.homeStats.safeParse(data.settings.home_stats ?? []).success, 'home_stats: 통계 카드의 제목과 표시값을 확인하세요');
   for (const id of data.settings.featured_projects) requireValue(ids.has(id), `featured_projects: 알 수 없는 ID ${id}`);
   for (const [field, minimum] of [['hero_images', 2], ['join_images', 1]]) {
     const photos = data.settings[field];

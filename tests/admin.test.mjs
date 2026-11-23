@@ -164,6 +164,31 @@ test("the application link is private until publication and conflicts with an in
   assert.equal(publishedContent(state, changed).sponsors.application.url, changed.sponsors.application.url);
 });
 
+test("home statistic edits publish only the card content and check for intervening changes", () => {
+  const state = seedWorkspace(source);
+  const publishedInfo = readSiteInfo(source);
+  const homeStats = publishedInfo.homeStats.map((stat, index) =>
+    index === 0 ? { label: "활동 연수", value: "7년+" } : stat,
+  );
+  for (const invalidStats of [homeStats.slice(1), [{ label: "", value: "7년+" }, ...homeStats.slice(1)]]) {
+    assert.throws(() => saveSiteInfo(state, source, { ...publishedInfo, homeStats: invalidStats }), /홈 통계 카드/);
+  }
+  saveSiteInfo(state, source, { ...publishedInfo, homeStats });
+  assert.equal(countPendingChanges(state), 1);
+  assert.deepEqual(source.settings.home_stats, publishedInfo.homeStats);
+  const published = publishedContent(state, source);
+  assert.deepEqual(published.settings, { ...source.settings, home_stats: homeStats });
+  assert.deepEqual(published.sponsors, source.sponsors);
+  assert.doesNotThrow(() => validateContent(published, { root }));
+  assert.equal(countPendingChanges(markPublished(state, published)), 0);
+
+  const changed = structuredClone(source);
+  changed.settings.home_stats[0].value = "8년";
+  assert.equal(siteInfoHasConflict(state, changed), true);
+  assert.equal(planWorkspace(state, changed).publishable, 0);
+  assert.deepEqual(publishedContent(state, changed).settings.home_stats, changed.settings.home_stats);
+});
+
 test("older site info drafts inherit the current application link without losing their changes", () => {
   const state = seedWorkspace(source);
   const { president, email, sponsors } = readSiteInfo(source);
@@ -173,6 +198,7 @@ test("older site info drafts inherit the current application link without losing
   };
   const latest = structuredClone(source);
   latest.sponsors.application.url = "https://forms.example.com/current";
+  latest.settings.home_stats[0].value = "7년";
   assert.equal(siteInfoHasConflict(state, latest), false);
   assert.equal(readSiteInfo(latest, state.siteInfo.draft).applicationURL, latest.sponsors.application.url);
   const plan = planWorkspace(state, latest);
@@ -180,8 +206,42 @@ test("older site info drafts inherit the current application link without losing
   const published = publishedContent(state, latest, plan);
   assert.equal(published.sponsors.application.url, latest.sponsors.application.url);
   assert.equal(published.sponsors.inquiry.contact.email, state.siteInfo.draft.email);
+  assert.deepEqual(published.settings.home_stats, latest.settings.home_stats);
   assert.equal(countPendingChanges(markPublished(state, published, plan.conflicts)), 0);
   assert.equal(siteInfoHasConflict(state, published), true);
+});
+
+test("site info drafts saved before statistics were editable preserve the latest cards", () => {
+  const state = seedWorkspace(source);
+  const { president, email, sponsors, applicationURL } = readSiteInfo(source);
+  const baseline = { president, email, sponsors, applicationURL };
+  state.siteInfo = {
+    baseline: digest(baseline),
+    draft: { ...baseline, applicationURL: "https://forms.example.com/draft" },
+  };
+  const latest = structuredClone(source);
+  latest.settings.home_stats[0].value = "7년+";
+  assert.equal(siteInfoHasConflict(state, latest), false);
+  assert.deepEqual(readSiteInfo(latest, state.siteInfo.draft).homeStats, latest.settings.home_stats);
+  const published = publishedContent(state, latest);
+  assert.equal(published.sponsors.application.url, state.siteInfo.draft.applicationURL);
+  assert.deepEqual(published.settings.home_stats, latest.settings.home_stats);
+  assert.equal(countPendingChanges(markPublished(state, published)), 0);
+});
+
+test("a site info payload from an older editor tab preserves current statistics", () => {
+  const state = seedWorkspace(source);
+  const published = readSiteInfo(source);
+  const { president, email, sponsors, applicationURL } = published;
+  const legacyInput = { president, email, sponsors, applicationURL };
+  saveSiteInfo(state, source, legacyInput);
+  assert.equal(countPendingChanges(state), 0);
+
+  const homeStats = published.homeStats.map((stat, index) => index === 0 ? { ...stat, value: "7년+" } : stat);
+  saveSiteInfo(state, source, { ...published, homeStats });
+  saveSiteInfo(state, source, { ...legacyInput, email: "new-address@example.com" });
+  assert.deepEqual(state.siteInfo.draft.homeStats, homeStats);
+  assert.equal(state.siteInfo.draft.email, "new-address@example.com");
 });
 
 test("a conflicting site info draft remains pending while other changes are published", () => {
