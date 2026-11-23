@@ -11,7 +11,7 @@
     "postbuild": "node scripts/check-deployment.mjs",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "content:check": "node scripts/check-content.mjs",
     "assets:build": "node scripts/build-assets.mjs",
     "test": "node --test tests/*.test.mjs",
