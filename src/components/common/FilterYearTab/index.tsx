@@ -1,8 +1,8 @@
-import { Dispatch, SetStateAction } from 'react';
+
 
 type FilterYearTabProps = {
   currentTab: string;
-  setCurrentTab: Dispatch<SetStateAction<string>>;
+  setCurrentTab: (tab: string) => void;
   tabList: string[];
 };
 

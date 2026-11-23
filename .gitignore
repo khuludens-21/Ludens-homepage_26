@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+/.ludens-admin/
 
 # vercel
 .vercel
@@ -39,3 +41,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated from website/content and website/src by predev/prebuild.
+/src/generated/
+/public/website-runtime.js
+/public/website-runtime-*.js
+/public/hero-init.js
+
+# Local-only fixed-width browser preview.
+/public/__mobile-preview.html
+/public/__mobile-*.html
+/public/__mobile-preview.css

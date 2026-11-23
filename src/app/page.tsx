@@ -1,5 +1,7 @@
-import { redirect } from 'next/navigation';
+import WebsitePage, { websiteMetadata } from '@/components/WebsitePage';
 
-export default function Home() {
-  redirect('/about');
+export const metadata = websiteMetadata('home', '/');
+
+export default function Page() {
+  return <WebsitePage page="home" />;
 }

@@ -1,0 +1,9 @@
+<section class="readable-page-hero section-shell" id="top"><h1>{{PROJECT_TITLE}}</h1><p>{{PROJECT_DESCRIPTION}}</p></section>
+<div class="section-shell portfolio-awards">{{AWARDS}}</div>
+<section class="archive section-shell" id="archive" aria-labelledby="archive-title">
+  <span id="selected" aria-hidden="true"></span><div class="archive-heading"><h2 id="archive-title">전체 포트폴리오</h2></div>
+  <div class="archive-toolbar"><div id="project-filters" class="project-filters" role="group" aria-label="프로젝트 장르"><button data-filter="all" aria-pressed="true" class="is-active">전체</button>{{PROJECT_FILTERS}}</div><label class="search-box"><span class="sr-only">프로젝트 검색</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="project-search" type="search" placeholder="프로젝트 검색" aria-label="프로젝트 검색" autocomplete="off" maxlength="200"></label></div>
+  <p class="archive-caption"><span>총 <b id="project-count">{{PROJECT_COUNT}}</b>개 프로젝트</span></p><div id="archive-grid" class="archive-grid">{{PROJECT_CARDS}}</div>
+  <div id="empty-state" class="empty-state" hidden><p>조건에 맞는 프로젝트가 없습니다.</p><button id="clear-filters" class="outline-button">검색 조건 초기화</button></div><div id="project-load-sentinel" class="archive-load-sentinel" aria-hidden="true"></div>
+  {{ARCHIVE_FALLBACK}}
+</section>

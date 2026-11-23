@@ -1,0 +1,15 @@
+{
+  "name": "LUDENS Editable Website",
+  "exported_date_kst": "2026-11-05",
+  "published_version": 10,
+  "source_commit": "105d992fd457d977d2d588c52d86098dd20a2d40",
+  "source_site_url": "https://ludens-noir-portfolio.komin619901.chatgpt.site",
+  "runtime": "Static HTML, CSS and JavaScript",
+  "local_editing": "Python 3.9+ standard library; no npm install needed",
+  "font": {
+    "family": "Ludens Round Bold",
+    "full_hangul_syllables": 11172,
+    "license": "SIL Open Font License 1.1",
+    "source_sha256": "61fd37816a1ee1a9336876742392d80bdafd340e5124a088aeda20446e2e15de"
+  }
+}

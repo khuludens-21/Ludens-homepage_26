@@ -1,23 +1,8 @@
-import BannerSection from '@/features/About/sections/bannerSection';
-import IntroSection from '@/features/About/sections/introSection';
-import ProjectSection from '@/features/About/sections/projectSection';
-import { Metadata } from 'next';
-import ActivitySection from '@/features/About/sections/activitySection';
+import WebsitePage, { websiteMetadata } from '@/components/WebsitePage';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "LUDENS : 경희대학교 게임 제작 동아리",
-  },
-}
+// Keep old bookmarks usable, including browsers that cached the old / → /about redirect.
+export const metadata = websiteMetadata('home', '/');
 
-export default function About() {
-  return (
-    <main>
-      <BannerSection />
-      <div className="h-screen" />
-      <IntroSection />
-      <ActivitySection />
-      <ProjectSection />
-    </main>
-  );
+export default function Page() {
+  return <WebsitePage page="home" />;
 }

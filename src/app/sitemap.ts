@@ -1,34 +1,12 @@
-/*
-실제 배포 시 url 변경
-*/
+import type { MetadataRoute } from 'next';
+import settings from '../../website/content/site-settings.json';
+import projects from '../../website/content/projects.json';
+import activities from '../../website/content/activities.json';
 
-import { MetadataRoute } from 'next';
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    return [
-        {
-            url: 'https://khuludens.com/about',
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 1.0,
-        },
-        {
-            url: 'https://khuludens.com/activity',
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: 'https://khuludens.com/project',
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: 'https://khuludens.com/sponsor',
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.6,
-        },
-    ]
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ['', '/project', '/activity', '/sponsor', '/join',...projects.map(p=>`/project/${p.id}`),...activities.map(a=>`/activity/${a.id}`)].map(path => ({
+    url: `${settings.site_url}${path}`,
+    changeFrequency: 'monthly',
+    priority: path === '' ? 1 : 0.8,
+  }));
 }

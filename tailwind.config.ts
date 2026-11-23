@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 import scrollbarHide from "tailwind-scrollbar-hide";
+import typography from "@tailwindcss/typography";
 
 export default {
   content: [
@@ -50,5 +51,5 @@ export default {
       },
     },
   },
-  plugins: [scrollbarHide, require('@tailwindcss/typography')],
+  plugins: [scrollbarHide, typography],
 } satisfies Config;

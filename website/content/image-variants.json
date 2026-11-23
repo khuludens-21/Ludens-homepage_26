@@ -1,0 +1,1439 @@
+{
+  "/assets/projects/wizard.webp": [
+    {
+      "src": "/assets/responsive/wizard-7f294e9b557507a3-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/wizard-7f294e9b557507a3-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/projects/wizard.webp",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "/assets/projects/sekhmet43.webp": [
+    {
+      "src": "/assets/responsive/sekhmet43-a312794051bfafb6-400.webp",
+      "width": 400,
+      "height": 173
+    },
+    {
+      "src": "/assets/projects/sekhmet43.webp",
+      "width": 750,
+      "height": 324
+    }
+  ],
+  "/assets/projects/udt.webp": [
+    {
+      "src": "/assets/responsive/udt-e04912c4b4494e71-400.webp",
+      "width": 400,
+      "height": 224
+    },
+    {
+      "src": "/assets/responsive/udt-e04912c4b4494e71-800.webp",
+      "width": 800,
+      "height": 449
+    },
+    {
+      "src": "/assets/projects/udt.webp",
+      "width": 1280,
+      "height": 718
+    }
+  ],
+  "/assets/projects/soulshard.webp": [
+    {
+      "src": "/assets/responsive/soulshard-851a745476fe1765-400.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/assets/responsive/soulshard-851a745476fe1765-800.webp",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "src": "/assets/projects/soulshard.webp",
+      "width": 1280,
+      "height": 1280
+    }
+  ],
+  "/assets/projects/kingmini.webp": [
+    {
+      "src": "/assets/responsive/kingmini-e71b968f11586516-400.webp",
+      "width": 400,
+      "height": 187
+    },
+    {
+      "src": "/assets/responsive/kingmini-e71b968f11586516-800.webp",
+      "width": 800,
+      "height": 374
+    },
+    {
+      "src": "/assets/projects/kingmini.webp",
+      "width": 1280,
+      "height": 598
+    }
+  ],
+  "/assets/projects/hey-joody.webp": [
+    {
+      "src": "/assets/responsive/hey-joody-42551bd4b08850b5-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/hey-joody-42551bd4b08850b5-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/projects/hey-joody.webp",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "/assets/projects/moori.webp": [
+    {
+      "src": "/assets/responsive/moori-3b74a2f91855864e-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/moori-3b74a2f91855864e-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/projects/moori.webp",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "/assets/projects/iceddaeng.webp": [
+    {
+      "src": "/assets/responsive/iceddaeng-07bd4ed91e269265-400.webp",
+      "width": 400,
+      "height": 237
+    },
+    {
+      "src": "/assets/projects/iceddaeng.webp",
+      "width": 534,
+      "height": 316
+    }
+  ],
+  "/assets/projects/shut-the-mouse.webp": [
+    {
+      "src": "/assets/responsive/shut-the-mouse-71ca42fd64769978-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/shut-the-mouse-71ca42fd64769978-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/projects/shut-the-mouse.webp",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "/assets/projects/sketcheez.webp": [
+    {
+      "src": "/assets/responsive/sketcheez-ef0aa3a228de09a6-400.webp",
+      "width": 400,
+      "height": 221
+    },
+    {
+      "src": "/assets/projects/sketcheez.webp",
+      "width": 701,
+      "height": 388
+    }
+  ],
+  "/assets/projects/cat-g-me-if-you-can.webp": [
+    {
+      "src": "/assets/responsive/cat-g-me-if-you-can-e0f5de41fbde9de2-400.webp",
+      "width": 400,
+      "height": 341
+    },
+    {
+      "src": "/assets/projects/cat-g-me-if-you-can.webp",
+      "width": 760,
+      "height": 648
+    }
+  ],
+  "/assets/projects/strange-saviors.webp": [
+    {
+      "src": "/assets/responsive/strange-saviors-b6fc1c0f4093f3e6-400.webp",
+      "width": 400,
+      "height": 312
+    },
+    {
+      "src": "/assets/responsive/strange-saviors-b6fc1c0f4093f3e6-800.webp",
+      "width": 800,
+      "height": 624
+    },
+    {
+      "src": "/assets/projects/strange-saviors.webp",
+      "width": 925,
+      "height": 722
+    }
+  ],
+  "/assets/projects/soul-type-rpg-game.webp": [
+    {
+      "src": "/assets/responsive/soul-type-rpg-game-30f8691de488884f-400.webp",
+      "width": 400,
+      "height": 226
+    },
+    {
+      "src": "/assets/responsive/soul-type-rpg-game-30f8691de488884f-800.webp",
+      "width": 800,
+      "height": 453
+    },
+    {
+      "src": "/assets/projects/soul-type-rpg-game.webp",
+      "width": 1280,
+      "height": 724
+    }
+  ],
+  "/assets/projects/vr-safe-simulation-with-rl.webp": [
+    {
+      "src": "/assets/responsive/vr-safe-simulation-with-rl-f0b2548f6bbd580a-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/projects/vr-safe-simulation-with-rl.webp",
+      "width": 426,
+      "height": 240
+    }
+  ],
+  "/assets/projects/a-little-prince.webp": [
+    {
+      "src": "/assets/responsive/a-little-prince-01aa71c2c02aa387-400.webp",
+      "width": 400,
+      "height": 270
+    },
+    {
+      "src": "/assets/responsive/a-little-prince-01aa71c2c02aa387-800.webp",
+      "width": 800,
+      "height": 540
+    },
+    {
+      "src": "/assets/projects/a-little-prince.webp",
+      "width": 987,
+      "height": 666
+    }
+  ],
+  "/assets/projects/elemental-soul.webp": [
+    {
+      "src": "/assets/responsive/elemental-soul-6ca47e0e74a13d4d-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/projects/elemental-soul.webp",
+      "width": 426,
+      "height": 240
+    }
+  ],
+  "/assets/projects/elementee.webp": [
+    {
+      "src": "/assets/responsive/elementee-b349db583bca0c3c-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/elementee-b349db583bca0c3c-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/projects/elementee.webp",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "/assets/projects/swipe-swipe.webp": [
+    {
+      "src": "/assets/responsive/swipe-swipe-cf2871347b37c2eb-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/projects/swipe-swipe.webp",
+      "width": 426,
+      "height": 240
+    }
+  ],
+  "/assets/projects/nutopia.webp": [
+    {
+      "src": "/assets/responsive/nutopia-8da3a1ba0f3653ba-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/projects/nutopia.webp",
+      "width": 426,
+      "height": 240
+    }
+  ],
+  "/assets/projects/memor.webp": [
+    {
+      "src": "/assets/responsive/memor-98bdb83f1fc543f2-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/projects/memor.webp",
+      "width": 426,
+      "height": 240
+    }
+  ],
+  "/assets/projects/soul-bar.webp": [
+    {
+      "src": "/assets/responsive/soul-bar-e7d9f83fd4b4c79e-400.webp",
+      "width": 400,
+      "height": 222
+    },
+    {
+      "src": "/assets/projects/soul-bar.webp",
+      "width": 749,
+      "height": 416
+    }
+  ],
+  "/assets/projects/jellu.webp": [
+    {
+      "src": "/assets/responsive/jellu-b0b0b6b4a64fe9b4-400.webp",
+      "width": 400,
+      "height": 568
+    },
+    {
+      "src": "/assets/projects/jellu.webp",
+      "width": 687,
+      "height": 976
+    }
+  ],
+  "/assets/projects/jeonuchi.webp": [
+    {
+      "src": "/assets/responsive/jeonuchi-ad89deb4ddda7913-400.webp",
+      "width": 400,
+      "height": 187
+    },
+    {
+      "src": "/assets/responsive/jeonuchi-ad89deb4ddda7913-800.webp",
+      "width": 800,
+      "height": 374
+    },
+    {
+      "src": "/assets/projects/jeonuchi.webp",
+      "width": 919,
+      "height": 430
+    }
+  ],
+  "/assets/projects/xrosscode.webp": [
+    {
+      "src": "/assets/responsive/xrosscode-053b5a5b28336553-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/projects/xrosscode.webp",
+      "width": 426,
+      "height": 240
+    }
+  ],
+  "/assets/projects/hanul.webp": [
+    {
+      "src": "/assets/responsive/hanul-4e8ad1069915887b-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/projects/hanul.webp",
+      "width": 426,
+      "height": 240
+    }
+  ],
+  "/assets/projects/sultaverse.webp": [
+    {
+      "src": "/assets/responsive/sultaverse-277a1d65775f8e8a-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/sultaverse-277a1d65775f8e8a-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/projects/sultaverse.webp",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "/assets/projects/trapped-in-metaverse.webp": [
+    {
+      "src": "/assets/responsive/trapped-in-metaverse-c617ce0251536d7c-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/trapped-in-metaverse-c617ce0251536d7c-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/projects/trapped-in-metaverse.webp",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "/assets/projects/portfolia.webp": [
+    {
+      "src": "/assets/responsive/portfolia-965cee6c2452489a-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/projects/portfolia.webp",
+      "width": 638,
+      "height": 479
+    }
+  ],
+  "/assets/projects/dungeon-and-signal.webp": [
+    {
+      "src": "/assets/responsive/dungeon-and-signal-48a26946535ac759-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/dungeon-and-signal-48a26946535ac759-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/projects/dungeon-and-signal.webp",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "/assets/activity/activity-58.webp": [
+    {
+      "src": "/assets/responsive/activity-58-fff956d7a1f3ba41-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/activity-58-fff956d7a1f3ba41-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/activity/activity-58.webp",
+      "width": 1400,
+      "height": 788
+    }
+  ],
+  "/assets/activity/activity-57.webp": [
+    {
+      "src": "/assets/responsive/activity-57-19d01f3468216489-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-57-19d01f3468216489-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-57.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-56.webp": [
+    {
+      "src": "/assets/responsive/activity-56-4089f9e17784739b-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-56-4089f9e17784739b-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-56.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-55.webp": [
+    {
+      "src": "/assets/responsive/activity-55-81add82e096f6f3b-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/activity-55-81add82e096f6f3b-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/activity/activity-55.webp",
+      "width": 1400,
+      "height": 788
+    }
+  ],
+  "/assets/activity/activity-54.webp": [
+    {
+      "src": "/assets/responsive/activity-54-e7c02593f44472bd-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-54-e7c02593f44472bd-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-54.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-53.webp": [
+    {
+      "src": "/assets/responsive/activity-53-7fc2072ff8106540-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-53-7fc2072ff8106540-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-53.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-52.webp": [
+    {
+      "src": "/assets/responsive/activity-52-cddfa639dd0e44c4-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-52-cddfa639dd0e44c4-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-52.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-51.webp": [
+    {
+      "src": "/assets/responsive/activity-51-4bf1c5bd6afcda0e-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-51-4bf1c5bd6afcda0e-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-51.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-50.webp": [
+    {
+      "src": "/assets/activity/activity-50.webp",
+      "width": 200,
+      "height": 200
+    }
+  ],
+  "/assets/activity/activity-49.webp": [
+    {
+      "src": "/assets/responsive/activity-49-3dddd1799e085dfa-400.webp",
+      "width": 400,
+      "height": 224
+    },
+    {
+      "src": "/assets/responsive/activity-49-3dddd1799e085dfa-800.webp",
+      "width": 800,
+      "height": 448
+    },
+    {
+      "src": "/assets/activity/activity-49.webp",
+      "width": 1400,
+      "height": 784
+    }
+  ],
+  "/assets/activity/activity-48.webp": [
+    {
+      "src": "/assets/responsive/activity-48-e0bb72628b955478-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/activity-48-e0bb72628b955478-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/activity/activity-48.webp",
+      "width": 1400,
+      "height": 788
+    }
+  ],
+  "/assets/activity/activity-47.webp": [
+    {
+      "src": "/assets/responsive/activity-47-39347b0df8b2365c-400.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/assets/responsive/activity-47-39347b0df8b2365c-800.webp",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "src": "/assets/activity/activity-47.webp",
+      "width": 1400,
+      "height": 1400
+    }
+  ],
+  "/assets/activity/activity-46.webp": [
+    {
+      "src": "/assets/responsive/activity-46-9af0e7d1c957fc8b-400.webp",
+      "width": 400,
+      "height": 267
+    },
+    {
+      "src": "/assets/responsive/activity-46-9af0e7d1c957fc8b-800.webp",
+      "width": 800,
+      "height": 533
+    },
+    {
+      "src": "/assets/activity/activity-46.webp",
+      "width": 1400,
+      "height": 933
+    }
+  ],
+  "/assets/activity/activity-45.webp": [
+    {
+      "src": "/assets/responsive/activity-45-5bf05254b6fd05ba-400.webp",
+      "width": 400,
+      "height": 267
+    },
+    {
+      "src": "/assets/responsive/activity-45-5bf05254b6fd05ba-800.webp",
+      "width": 800,
+      "height": 534
+    },
+    {
+      "src": "/assets/activity/activity-45.webp",
+      "width": 1400,
+      "height": 934
+    }
+  ],
+  "/assets/activity/activity-44.webp": [
+    {
+      "src": "/assets/responsive/activity-44-8e1c58c400a48357-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-44-8e1c58c400a48357-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-44.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-43.webp": [
+    {
+      "src": "/assets/responsive/activity-43-cdb1b9b999a1ca0b-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-43-cdb1b9b999a1ca0b-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-43.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-42.webp": [
+    {
+      "src": "/assets/responsive/activity-42-959a09079447491a-400.webp",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "src": "/assets/responsive/activity-42-959a09079447491a-800.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "src": "/assets/activity/activity-42.webp",
+      "width": 1400,
+      "height": 788
+    }
+  ],
+  "/assets/activity/activity-41.webp": [
+    {
+      "src": "/assets/responsive/activity-41-cb672f201106db1f-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-41-cb672f201106db1f-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-41.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-40.webp": [
+    {
+      "src": "/assets/responsive/activity-40-11891262adadd8f4-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-40-11891262adadd8f4-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-40.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-39.webp": [
+    {
+      "src": "/assets/responsive/activity-39-138108df536e28b9-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-39-138108df536e28b9-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-39.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-38.webp": [
+    {
+      "src": "/assets/responsive/activity-38-20baf90d1aac9e99-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-38-20baf90d1aac9e99-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-38.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-37.webp": [
+    {
+      "src": "/assets/responsive/activity-37-341d00149cc693e1-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-37-341d00149cc693e1-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-37.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-36.webp": [
+    {
+      "src": "/assets/responsive/activity-36-ecb636a9a049a347-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-36-ecb636a9a049a347-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-36.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-35.webp": [
+    {
+      "src": "/assets/responsive/activity-35-cd0788944c62e1c7-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-35-cd0788944c62e1c7-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-35.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-34.webp": [
+    {
+      "src": "/assets/responsive/activity-34-f21431fb2d396888-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-34-f21431fb2d396888-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-34.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-33.webp": [
+    {
+      "src": "/assets/responsive/activity-33-315d1908d957b383-400.webp",
+      "width": 400,
+      "height": 212
+    },
+    {
+      "src": "/assets/responsive/activity-33-315d1908d957b383-800.webp",
+      "width": 800,
+      "height": 423
+    },
+    {
+      "src": "/assets/activity/activity-33.webp",
+      "width": 1400,
+      "height": 741
+    }
+  ],
+  "/assets/activity/activity-32.webp": [
+    {
+      "src": "/assets/responsive/activity-32-349662078df2910b-400.webp",
+      "width": 400,
+      "height": 301
+    },
+    {
+      "src": "/assets/responsive/activity-32-349662078df2910b-800.webp",
+      "width": 800,
+      "height": 602
+    },
+    {
+      "src": "/assets/activity/activity-32.webp",
+      "width": 952,
+      "height": 716
+    }
+  ],
+  "/assets/activity/activity-31.webp": [
+    {
+      "src": "/assets/responsive/activity-31-c0b145c64c188882-400.webp",
+      "width": 400,
+      "height": 533
+    },
+    {
+      "src": "/assets/activity/activity-31.webp",
+      "width": 717,
+      "height": 955
+    }
+  ],
+  "/assets/activity/activity-30.webp": [
+    {
+      "src": "/assets/responsive/activity-30-b390118301675ba2-400.webp",
+      "width": 400,
+      "height": 298
+    },
+    {
+      "src": "/assets/responsive/activity-30-b390118301675ba2-800.webp",
+      "width": 800,
+      "height": 595
+    },
+    {
+      "src": "/assets/activity/activity-30.webp",
+      "width": 953,
+      "height": 709
+    }
+  ],
+  "/assets/activity/activity-29.webp": [
+    {
+      "src": "/assets/responsive/activity-29-0cc8aecccb48afaa-400.webp",
+      "width": 400,
+      "height": 501
+    },
+    {
+      "src": "/assets/responsive/activity-29-0cc8aecccb48afaa-800.webp",
+      "width": 800,
+      "height": 1002
+    },
+    {
+      "src": "/assets/activity/activity-29.webp",
+      "width": 1075,
+      "height": 1347
+    }
+  ],
+  "/assets/activity/activity-28.webp": [
+    {
+      "src": "/assets/responsive/activity-28-c1d74e36c96fab86-400.webp",
+      "width": 400,
+      "height": 499
+    },
+    {
+      "src": "/assets/responsive/activity-28-c1d74e36c96fab86-800.webp",
+      "width": 800,
+      "height": 998
+    },
+    {
+      "src": "/assets/activity/activity-28.webp",
+      "width": 1079,
+      "height": 1346
+    }
+  ],
+  "/assets/activity/activity-27.webp": [
+    {
+      "src": "/assets/responsive/activity-27-dcb57b0d85941b63-400.webp",
+      "width": 400,
+      "height": 222
+    },
+    {
+      "src": "/assets/responsive/activity-27-dcb57b0d85941b63-800.webp",
+      "width": 800,
+      "height": 444
+    },
+    {
+      "src": "/assets/activity/activity-27.webp",
+      "width": 954,
+      "height": 529
+    }
+  ],
+  "/assets/activity/activity-26.webp": [
+    {
+      "src": "/assets/responsive/activity-26-4a54f42daf7d659c-400.webp",
+      "width": 400,
+      "height": 535
+    },
+    {
+      "src": "/assets/responsive/activity-26-4a54f42daf7d659c-800.webp",
+      "width": 800,
+      "height": 1071
+    },
+    {
+      "src": "/assets/activity/activity-26.webp",
+      "width": 972,
+      "height": 1301
+    }
+  ],
+  "/assets/activity/activity-25.webp": [
+    {
+      "src": "/assets/responsive/activity-25-ae5b7abb544f650b-400.webp",
+      "width": 400,
+      "height": 298
+    },
+    {
+      "src": "/assets/responsive/activity-25-ae5b7abb544f650b-800.webp",
+      "width": 800,
+      "height": 596
+    },
+    {
+      "src": "/assets/activity/activity-25.webp",
+      "width": 959,
+      "height": 714
+    }
+  ],
+  "/assets/activity/activity-24.webp": [
+    {
+      "src": "/assets/responsive/activity-24-b20fdc48a9f92473-400.webp",
+      "width": 400,
+      "height": 535
+    },
+    {
+      "src": "/assets/activity/activity-24.webp",
+      "width": 714,
+      "height": 955
+    }
+  ],
+  "/assets/activity/activity-23.webp": [
+    {
+      "src": "/assets/responsive/activity-23-b285c25ee5d9bbd4-400.webp",
+      "width": 400,
+      "height": 301
+    },
+    {
+      "src": "/assets/responsive/activity-23-b285c25ee5d9bbd4-800.webp",
+      "width": 800,
+      "height": 601
+    },
+    {
+      "src": "/assets/activity/activity-23.webp",
+      "width": 958,
+      "height": 720
+    }
+  ],
+  "/assets/activity/activity-22.webp": [
+    {
+      "src": "/assets/responsive/activity-22-0a6b56ca25c7c484-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-22-0a6b56ca25c7c484-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-22.webp",
+      "width": 958,
+      "height": 718
+    }
+  ],
+  "/assets/activity/activity-21.webp": [
+    {
+      "src": "/assets/responsive/activity-21-cf6d47ba49562242-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-21-cf6d47ba49562242-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-21.webp",
+      "width": 958,
+      "height": 719
+    }
+  ],
+  "/assets/activity/activity-20.webp": [
+    {
+      "src": "/assets/responsive/activity-20-05caa363b9876279-400.webp",
+      "width": 400,
+      "height": 301
+    },
+    {
+      "src": "/assets/responsive/activity-20-05caa363b9876279-800.webp",
+      "width": 800,
+      "height": 602
+    },
+    {
+      "src": "/assets/activity/activity-20.webp",
+      "width": 959,
+      "height": 722
+    }
+  ],
+  "/assets/activity/activity-19.webp": [
+    {
+      "src": "/assets/responsive/activity-19-f74d6021961005d7-400.webp",
+      "width": 400,
+      "height": 302
+    },
+    {
+      "src": "/assets/responsive/activity-19-f74d6021961005d7-800.webp",
+      "width": 800,
+      "height": 603
+    },
+    {
+      "src": "/assets/activity/activity-19.webp",
+      "width": 955,
+      "height": 720
+    }
+  ],
+  "/assets/activity/activity-18.webp": [
+    {
+      "src": "/assets/responsive/activity-18-539812f0c751dc2e-400.webp",
+      "width": 400,
+      "height": 301
+    },
+    {
+      "src": "/assets/responsive/activity-18-539812f0c751dc2e-800.webp",
+      "width": 800,
+      "height": 601
+    },
+    {
+      "src": "/assets/activity/activity-18.webp",
+      "width": 957,
+      "height": 719
+    }
+  ],
+  "/assets/activity/activity-17.webp": [
+    {
+      "src": "/assets/responsive/activity-17-23e1a5ce0171eec5-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-17-23e1a5ce0171eec5-800.webp",
+      "width": 800,
+      "height": 599
+    },
+    {
+      "src": "/assets/activity/activity-17.webp",
+      "width": 957,
+      "height": 717
+    }
+  ],
+  "/assets/activity/activity-16.webp": [
+    {
+      "src": "/assets/responsive/activity-16-2f318bf9b4350088-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-16-2f318bf9b4350088-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-16.webp",
+      "width": 956,
+      "height": 717
+    }
+  ],
+  "/assets/activity/activity-15.webp": [
+    {
+      "src": "/assets/responsive/activity-15-8019ea7fb932382c-400.webp",
+      "width": 400,
+      "height": 169
+    },
+    {
+      "src": "/assets/responsive/activity-15-8019ea7fb932382c-800.webp",
+      "width": 800,
+      "height": 337
+    },
+    {
+      "src": "/assets/activity/activity-15.webp",
+      "width": 1285,
+      "height": 542
+    }
+  ],
+  "/assets/activity/activity-14.webp": [
+    {
+      "src": "/assets/responsive/activity-14-45881ad9c6bd9c64-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/activity-14-45881ad9c6bd9c64-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/activity/activity-14.webp",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "/assets/activity/activity-13.webp": [
+    {
+      "src": "/assets/responsive/activity-13-301f7369b38d71fa-400.webp",
+      "width": 400,
+      "height": 534
+    },
+    {
+      "src": "/assets/responsive/activity-13-301f7369b38d71fa-800.webp",
+      "width": 800,
+      "height": 1068
+    },
+    {
+      "src": "/assets/activity/activity-13.webp",
+      "width": 1049,
+      "height": 1400
+    }
+  ],
+  "/assets/activity/activity-12.webp": [
+    {
+      "src": "/assets/responsive/activity-12-d7670c8e407bb295-400.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/assets/responsive/activity-12-d7670c8e407bb295-800.webp",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "src": "/assets/activity/activity-12.webp",
+      "width": 1080,
+      "height": 1080
+    }
+  ],
+  "/assets/activity/activity-11.webp": [
+    {
+      "src": "/assets/responsive/activity-11-048d3fcc777c72ad-400.webp",
+      "width": 400,
+      "height": 69
+    },
+    {
+      "src": "/assets/responsive/activity-11-048d3fcc777c72ad-800.webp",
+      "width": 800,
+      "height": 139
+    },
+    {
+      "src": "/assets/activity/activity-11.webp",
+      "width": 1130,
+      "height": 196
+    }
+  ],
+  "/assets/activity/activity-10.webp": [
+    {
+      "src": "/assets/responsive/activity-10-978baaba34dfb35b-400.webp",
+      "width": 400,
+      "height": 533
+    },
+    {
+      "src": "/assets/responsive/activity-10-978baaba34dfb35b-800.webp",
+      "width": 800,
+      "height": 1067
+    },
+    {
+      "src": "/assets/activity/activity-10.webp",
+      "width": 1050,
+      "height": 1400
+    }
+  ],
+  "/assets/activity/activity-9.webp": [
+    {
+      "src": "/assets/responsive/activity-9-60e9cbea61710b96-400.webp",
+      "width": 400,
+      "height": 438
+    },
+    {
+      "src": "/assets/responsive/activity-9-60e9cbea61710b96-800.webp",
+      "width": 800,
+      "height": 876
+    },
+    {
+      "src": "/assets/activity/activity-9.webp",
+      "width": 1278,
+      "height": 1400
+    }
+  ],
+  "/assets/activity/activity-8.webp": [
+    {
+      "src": "/assets/responsive/activity-8-9f9e14d0be1d22ee-400.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/assets/activity/activity-8.webp",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "/assets/activity/activity-7.webp": [
+    {
+      "src": "/assets/activity/activity-7.webp",
+      "width": 313,
+      "height": 235
+    }
+  ],
+  "/assets/activity/activity-6.webp": [
+    {
+      "src": "/assets/responsive/activity-6-eea10ffefb63d8c4-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/activity/activity-6.webp",
+      "width": 501,
+      "height": 376
+    }
+  ],
+  "/assets/activity/activity-5.webp": [
+    {
+      "src": "/assets/responsive/activity-5-2f7cc987a1bd86fa-400.webp",
+      "width": 400,
+      "height": 185
+    },
+    {
+      "src": "/assets/responsive/activity-5-2f7cc987a1bd86fa-800.webp",
+      "width": 800,
+      "height": 370
+    },
+    {
+      "src": "/assets/activity/activity-5.webp",
+      "width": 1400,
+      "height": 647
+    }
+  ],
+  "/assets/activity/activity-4.webp": [
+    {
+      "src": "/assets/responsive/activity-4-2589ba227bcf108c-400.webp",
+      "width": 400,
+      "height": 209
+    },
+    {
+      "src": "/assets/responsive/activity-4-2589ba227bcf108c-800.webp",
+      "width": 800,
+      "height": 418
+    },
+    {
+      "src": "/assets/activity/activity-4.webp",
+      "width": 1400,
+      "height": 731
+    }
+  ],
+  "/assets/activity/activity-3.webp": [
+    {
+      "src": "/assets/responsive/activity-3-92971a48a0039895-400.webp",
+      "width": 400,
+      "height": 394
+    },
+    {
+      "src": "/assets/responsive/activity-3-92971a48a0039895-800.webp",
+      "width": 800,
+      "height": 789
+    },
+    {
+      "src": "/assets/activity/activity-3.webp",
+      "width": 1078,
+      "height": 1063
+    }
+  ],
+  "/assets/activity/activity-2.webp": [
+    {
+      "src": "/assets/responsive/activity-2-161e6ad145263001-400.webp",
+      "width": 400,
+      "height": 496
+    },
+    {
+      "src": "/assets/responsive/activity-2-161e6ad145263001-800.webp",
+      "width": 800,
+      "height": 991
+    },
+    {
+      "src": "/assets/activity/activity-2.webp",
+      "width": 1080,
+      "height": 1338
+    }
+  ],
+  "/assets/activity/activity-1.webp": [
+    {
+      "src": "/assets/responsive/activity-1-7de7344509e96a0c-400.webp",
+      "width": 400,
+      "height": 450
+    },
+    {
+      "src": "/assets/responsive/activity-1-7de7344509e96a0c-800.webp",
+      "width": 800,
+      "height": 899
+    },
+    {
+      "src": "/assets/activity/activity-1.webp",
+      "width": 1080,
+      "height": 1214
+    }
+  ],
+  "/assets/hero/betterground.webp": [
+    {
+      "src": "/assets/responsive/betterground-fadc82d3122787a4-400.webp",
+      "width": 400,
+      "height": 267
+    },
+    {
+      "src": "/assets/responsive/betterground-fadc82d3122787a4-800.webp",
+      "width": 800,
+      "height": 533
+    },
+    {
+      "src": "/assets/hero/betterground.webp",
+      "width": 1800,
+      "height": 1200
+    }
+  ],
+  "/assets/hero/join-project-presentations.webp": [
+    {
+      "src": "/assets/responsive/join-project-presentations-ee5c46b317e91fc4-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/join-project-presentations-ee5c46b317e91fc4-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/hero/join-project-presentations.webp",
+      "width": 1600,
+      "height": 1200
+    }
+  ],
+  "/assets/hero/join-development-seminar.webp": [
+    {
+      "src": "/assets/responsive/join-development-seminar-1808e389be1b8461-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/assets/responsive/join-development-seminar-1808e389be1b8461-800.webp",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/hero/join-development-seminar.webp",
+      "width": 1600,
+      "height": 1200
+    }
+  ],
+  "/assets/activity/community-gathering.webp": [
+    {
+      "src": "/assets/responsive/community-gathering-bf83283939548255-400.webp",
+      "width": 400,
+      "height": 533
+    },
+    {
+      "src": "/assets/responsive/community-gathering-bf83283939548255-800.webp",
+      "width": 800,
+      "height": 1067
+    },
+    {
+      "src": "/assets/activity/community-gathering.webp",
+      "width": 1050,
+      "height": 1400
+    }
+  ]
+}

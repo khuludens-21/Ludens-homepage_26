@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { FilterYearTab } from "@/components/common/FilterYearTab";
 import { AwardCard } from "@/features/Award/components/awardCard";
@@ -20,17 +20,8 @@ export default function AwardSection() {
         slidesToScroll: 1,
         containScroll: "trimSnaps",
     });
-    const [selectedAwardsList, setSelectedAwardsList] = useState(AWARD_LIST);
     const [currentTab, setCurrentTab] = useState(ALL_TAB);
-
-    useEffect(() => {
-        if (currentTab === ALL_TAB) {
-            setSelectedAwardsList(AWARD_LIST);
-        } else {
-            const selectedAwards = getCurrentAwards(AWARD_LIST, currentTab);
-            setSelectedAwardsList(selectedAwards);
-        }
-    }, [currentTab]);
+    const selectedAwardsList = currentTab === ALL_TAB ? AWARD_LIST : getCurrentAwards(AWARD_LIST,currentTab);
 
     const {
         prevBtnDisabled,

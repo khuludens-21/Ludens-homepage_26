@@ -1,10 +1,12 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID;
+export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
+export const GA_ENABLED = process.env.NODE_ENV !== 'development' && Boolean(GA_TRACKING_ID);
 
 // https://developers.google.com/analytics/devguides/collection/gtagjs/pages
 export const pageView = (url: URL) => {
+    if (!GA_ENABLED || typeof window === 'undefined' || typeof window.gtag !== 'function') return;
     window.gtag('config', GA_TRACKING_ID as string, {
         page_path: url,
     });
@@ -15,7 +17,7 @@ export const event = (
     action: Gtag.EventNames,
     { event_category, event_label, value }: Gtag.EventParams,
 ) => {
-    if (process.env.NODE_ENV === 'development') return true;
+    if (!GA_ENABLED || typeof window === 'undefined' || typeof window.gtag !== 'function') return true;
     window.gtag('event', action, {
         event_category,
         event_label,
@@ -31,7 +33,7 @@ export const useGtag = () => {
     const savedPathNameRef = useRef(pathname);
 
     useEffect(() => {
-        if (process.env.NODE_ENV === 'development') return;
+        if (!GA_ENABLED) return;
 
         const handleRouteChange = (url: URL) => {
             pageView(url);

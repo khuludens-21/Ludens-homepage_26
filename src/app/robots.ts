@@ -1,12 +1,6 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
+import settings from '../../website/content/site-settings.json';
 
 export default function robots(): MetadataRoute.Robots {
-    return {
-        rules: {
-          userAgent: '*',
-          allow: '/',
-        //   disallow: '/private/',
-        },
-        sitemap: 'https://khuludens.com/sitemap.xml', // 실제 배포 시 변경
-      }
+  return { rules: { userAgent: '*', allow: '/', disallow:['/admin','/api/admin','/api/auth'] }, sitemap: `${settings.site_url}/sitemap.xml` };
 }

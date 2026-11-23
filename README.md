@@ -1,7 +1,11 @@
 # Ludens Homepage
 
-<img src="https://img.shields.io/badge/nextdotjs-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"><img src="https://img.shields.io/badge/15.1.7-515151?style=for-the-badge">&nbsp;&nbsp;
-<img src="https://img.shields.io/badge/react-61DAFB?style=for-the-badge&logo=react&logoColor=white"><img src="https://img.shields.io/badge/19.0.0-515151?style=for-the-badge">
+2026-11-05 편집용 사이트 디자인을 반영했습니다. 콘텐츠·스타일 수정 위치는 [website/README.md](website/README.md)를 확인하세요. `npm run dev` 및 `npm run build` 실행 시 편집용 HTML·JSON을 자동으로 반영합니다.
+
+관리자 화면은 `/admin`입니다. 승인된 Google 관리자 계정으로 로그인합니다. 계정·저장소·배포 연결 방법과 운영 흐름은 [콘텐츠 관리 안내](website/ADMIN.md)에 정리했습니다.
+
+<img src="https://img.shields.io/badge/nextdotjs-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"><img src="https://img.shields.io/badge/16.4.6-515151?style=for-the-badge">&nbsp;&nbsp;
+<img src="https://img.shields.io/badge/react-61DAFB?style=for-the-badge&logo=react&logoColor=white"><img src="https://img.shields.io/badge/19.2.4-515151?style=for-the-badge">
 
 <br>
 
@@ -25,7 +29,6 @@
 ## 📦 Libraries
 | Library | Version | Description |
 |:-----:|:-----:|:-----:|
-| **@svgr/webpack** | 8.1.0 | SVG 파일 사용 시 필요 |
 | **embla-carousel-react** | 8.5.2 | carousel UI 적용하는데 사용 |
 | **embla-carousel-autoplay** | 8.5.2 | carousel autoplay 위해 사용 |
 | **framer-motion** | 12.4.5 | animation 적용하는데 사용 |

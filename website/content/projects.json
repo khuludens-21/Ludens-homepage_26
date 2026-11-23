@@ -1,0 +1,548 @@
+[
+  {
+    "id": "wizard",
+    "title": "Wi, Zard!",
+    "description": "둘이 함께 도전하는 3D 소울라이크.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "3D",
+      "협동",
+      "소울라이크"
+    ],
+    "image": "/assets/projects/wizard.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=BJxZDun471U"
+    },
+    "image_width": 1280,
+    "image_height": 720,
+    "home_description": "2인이 함께 도전하는 3D 협동 소울라이크."
+  },
+  {
+    "id": "sekhmet43",
+    "title": "Sekhmet-43",
+    "description": "우주를 무대로 펼쳐지는 3D 공포.",
+    "categories": [
+      "horror"
+    ],
+    "tags": [
+      "3D",
+      "호러"
+    ],
+    "image": "/assets/projects/sekhmet43.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://youtu.be/2vgQ1L274mo?si=39tO5KNNsrlK-_jh",
+      "github": "https://github.com/Show-Boo/Sekhmet-43"
+    },
+    "image_width": 750,
+    "image_height": 324
+  },
+  {
+    "id": "udt",
+    "title": "Urban Design Tool (UDT)",
+    "description": "친환경 도시 설계를 배우는 학습 도구.",
+    "categories": [
+      "simulation"
+    ],
+    "tags": [
+      "도시 설계",
+      "교육"
+    ],
+    "image": "/assets/projects/udt.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "github": "https://github.com/TeamRGD/Project-UDT"
+    },
+    "image_width": 1280,
+    "image_height": 718
+  },
+  {
+    "id": "soulshard",
+    "title": "SoulShard",
+    "description": "세키로식 전투를 담은 액션 RPG.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "액션",
+      "RPG"
+    ],
+    "image": "/assets/projects/soulshard.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://youtu.be/nEiit4C9zJs?si=n9tbqRvqjJH3vM70",
+      "github": "https://github.com/geokim4491/SoulShard"
+    },
+    "image_width": 1280,
+    "image_height": 1280
+  },
+  {
+    "id": "kingmini",
+    "title": "KingMini",
+    "description": "혼자 즐기는 3D 플랫폼 도전.",
+    "categories": [
+      "adventure"
+    ],
+    "tags": [
+      "3D",
+      "플랫포머"
+    ],
+    "image": "/assets/projects/kingmini.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=Z_AtXHbdEzY&ab_channel=ZileYe",
+      "github": "https://github.com/Giggle-Games",
+      "steam": "https://store.steampowered.com/app/2336310/KingMini/"
+    },
+    "image_width": 1280,
+    "image_height": 598
+  },
+  {
+    "id": "hey-joody",
+    "title": "Hey Joody?",
+    "description": "공포와 액션을 결합한 3D 게임.",
+    "categories": [
+      "horror"
+    ],
+    "tags": [
+      "3D",
+      "액션",
+      "호러"
+    ],
+    "image": "/assets/projects/hey-joody.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=muBwu7IZQuY&ab_channel=%E2%80%8D%ED%97%88%EA%B1%B4%ED%98%B8"
+    },
+    "image_width": 1280,
+    "image_height": 720
+  },
+  {
+    "id": "moori",
+    "title": "쇼츠만 본지 30년하고 8개월, 내가 던전을 깰 수 있을 리 없잖아 무리무리! (※ 무리가 아니었다?!)",
+    "description": "장애물을 피해 나아가는 2D 게임.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "2D",
+      "회피"
+    ],
+    "image": "/assets/projects/moori.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://youtu.be/TnGSAI4c7uI"
+    },
+    "image_width": 1280,
+    "image_height": 720
+  },
+  {
+    "id": "iceddaeng",
+    "title": "ICE DDAENG!",
+    "description": "상대를 눈사람으로 만드는 멀티 FPS.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "FPS",
+      "멀티플레이"
+    ],
+    "image": "/assets/projects/iceddaeng.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://youtu.be/TnGSAI4c7uI"
+    },
+    "image_width": 534,
+    "image_height": 316
+  },
+  {
+    "id": "shut-the-mouse",
+    "title": "Shut The Mouse",
+    "description": "혼자 플레이하는 2D 슈팅.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "2D",
+      "슈팅"
+    ],
+    "image": "/assets/projects/shut-the-mouse.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://youtu.be/RXhIEMLQea0"
+    },
+    "image_width": 1280,
+    "image_height": 720
+  },
+  {
+    "id": "sketcheez",
+    "title": "Sketcheez",
+    "description": "모바일에서 즐기는 2D 퍼즐 액션.",
+    "categories": [
+      "puzzle"
+    ],
+    "tags": [
+      "2D",
+      "모바일",
+      "퍼즐"
+    ],
+    "image": "/assets/projects/sketcheez.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=aIhGWxj5F2w&ab_channel=ZileYe"
+    },
+    "image_width": 701,
+    "image_height": 388
+  },
+  {
+    "id": "cat-g-me-if-you-can",
+    "title": "캣 쥐 미 이프 유 캔",
+    "description": "잠입과 퍼즐을 결합한 3D 게임.",
+    "categories": [
+      "puzzle"
+    ],
+    "tags": [
+      "3D",
+      "퍼즐",
+      "잠입"
+    ],
+    "image": "/assets/projects/cat-g-me-if-you-can.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "github": "https://github.com/CuriHuS/Cat-G-Me-If-You-Can"
+    },
+    "image_width": 760,
+    "image_height": 648
+  },
+  {
+    "id": "strange-saviors",
+    "title": "Strange Saviors",
+    "description": "3D로 펼쳐지는 액션 RPG.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "3D",
+      "액션",
+      "RPG"
+    ],
+    "image": "/assets/projects/strange-saviors.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://youtu.be/_bND5x9Bou4"
+    },
+    "image_width": 925,
+    "image_height": 722
+  },
+  {
+    "id": "soul-type-rpg-game",
+    "title": "소울 형식 RPG 게임",
+    "description": "소울 장르의 전투를 담은 RPG.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "소울라이크",
+      "RPG"
+    ],
+    "image": "/assets/projects/soul-type-rpg-game.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=zujtHZ-2FRo",
+      "github": "https://github.com/geokim4491/Soul-Style-Game"
+    },
+    "image_width": 1280,
+    "image_height": 724
+  },
+  {
+    "id": "vr-safe-simulation-with-rl",
+    "title": "VR Safe Simulation with RL",
+    "description": "강화학습을 적용한 VR 안전 교육.",
+    "categories": [
+      "vr"
+    ],
+    "tags": [
+      "VR",
+      "강화학습",
+      "교육"
+    ],
+    "image": "/assets/projects/vr-safe-simulation-with-rl.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?app=desktop&v=6vQ57Ax0qo4&list=PLjf3D7JCDKSGdQCjbeQ_cmavLAdQ5QfSp&index=11"
+    },
+    "image_width": 426,
+    "image_height": 240
+  },
+  {
+    "id": "a-little-prince",
+    "title": "A Little Prince",
+    "description": "어린이를 위한 VR 교육 콘텐츠.",
+    "categories": [
+      "vr"
+    ],
+    "tags": [
+      "VR",
+      "어린이",
+      "교육"
+    ],
+    "image": "/assets/projects/a-little-prince.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=hmH5L3QGY1U"
+    },
+    "image_width": 987,
+    "image_height": 666
+  },
+  {
+    "id": "elemental-soul",
+    "title": "ELEMENTAL SOUL",
+    "description": "속성 액션을 중심으로 한 로그라이트 RPG.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "로그라이트",
+      "액션",
+      "RPG"
+    ],
+    "image": "/assets/projects/elemental-soul.webp",
+    "video": "/assets/projects/elemental-soul.mp4",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://youtu.be/tsAK7p2qDQg"
+    },
+    "image_width": 426,
+    "image_height": 240
+  },
+  {
+    "id": "elementee",
+    "title": "Elementee",
+    "description": "모바일에서 즐기는 2D 퍼즐 액션.",
+    "categories": [
+      "puzzle"
+    ],
+    "tags": [
+      "2D",
+      "모바일",
+      "퍼즐"
+    ],
+    "image": "/assets/projects/elementee.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=aIhGWxj5F2w"
+    },
+    "image_width": 1280,
+    "image_height": 720
+  },
+  {
+    "id": "swipe-swipe",
+    "title": "Swipe Swipe",
+    "description": "전략·추리·청소를 결합한 PC 멀티 게임.",
+    "categories": [
+      "simulation"
+    ],
+    "tags": [
+      "3D",
+      "PC",
+      "멀티플레이"
+    ],
+    "image": "/assets/projects/swipe-swipe.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {},
+    "image_width": 426,
+    "image_height": 240
+  },
+  {
+    "id": "nutopia",
+    "title": "NUTOPIA",
+    "description": "3인칭 시점의 어드벤처.",
+    "categories": [
+      "adventure"
+    ],
+    "tags": [
+      "3인칭",
+      "어드벤처"
+    ],
+    "image": "/assets/projects/nutopia.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "github": "https://github.com/Song-Yerin/Ouri_New"
+    },
+    "image_width": 426,
+    "image_height": 240
+  },
+  {
+    "id": "memor",
+    "title": "MEMOR",
+    "description": "이야기를 따라가는 2D RPG.",
+    "categories": [
+      "adventure"
+    ],
+    "tags": [
+      "2D",
+      "스토리",
+      "RPG"
+    ],
+    "image": "/assets/projects/memor.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {},
+    "image_width": 426,
+    "image_height": 240
+  },
+  {
+    "id": "soul-bar",
+    "title": "Soul Bar",
+    "description": "1인칭 시점의 칵테일 제작 시뮬레이션.",
+    "categories": [
+      "simulation"
+    ],
+    "tags": [
+      "1인칭",
+      "시뮬레이션"
+    ],
+    "image": "/assets/projects/soul-bar.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "github": "https://github.com/dpqksr5501/Bartender_Simul"
+    },
+    "image_width": 749,
+    "image_height": 416
+  },
+  {
+    "id": "jellu",
+    "title": "JELLU",
+    "description": "세 명이 협동하는 캐주얼 로그라이크 FPS.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "FPS",
+      "로그라이크",
+      "3인 협동"
+    ],
+    "image": "/assets/projects/jellu.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {},
+    "image_width": 687,
+    "image_height": 976
+  },
+  {
+    "id": "jeonuchi",
+    "title": "전우치",
+    "description": "조선을 무대로 펼쳐지는 액션 RPG.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "조선",
+      "액션",
+      "RPG"
+    ],
+    "image": "/assets/projects/jeonuchi.webp",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "steam": "https://store.steampowered.com/app/4137640/Jeon_Woochi/"
+    },
+    "image_width": 919,
+    "image_height": 430
+  },
+  {
+    "id": "xrosscode",
+    "title": "XrossCode",
+    "description": "크로스오버 캐릭터가 만나는 멀티 격투.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "격투",
+      "멀티플레이"
+    ],
+    "image": "/assets/projects/xrosscode.webp",
+    "video": "/assets/projects/xrosscode.mp4",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=V77kyCWopt4"
+    },
+    "image_width": 426,
+    "image_height": 240
+  },
+  {
+    "id": "hanul",
+    "title": "Hanul",
+    "description": "속도감 있는 하이퍼 액션 TPS.",
+    "categories": [
+      "action"
+    ],
+    "tags": [
+      "TPS",
+      "액션"
+    ],
+    "image": "/assets/projects/hanul.webp",
+    "video": "/assets/projects/hanul.mp4",
+    "sourceUrl": "https://khuludens.com/project",
+    "links": {
+      "github": "https://github.com/sinhyeok04/Game-Engine-Basic-Project"
+    },
+    "image_width": 426,
+    "image_height": 240
+  },
+  {
+    "id": "sultaverse",
+    "title": "sul타버스",
+    "description": "강화학습과 물리 상호작용을 결합한 대학생 메타버스 VR 게임.",
+    "categories": ["vr"],
+    "tags": ["VR", "메타버스", "강화학습"],
+    "image": "/assets/projects/sultaverse.webp",
+    "image_width": 960,
+    "image_height": 540,
+    "links": {
+      "results": "https://thon.khlug.org/about/2022"
+    }
+  },
+  {
+    "id": "trapped-in-metaverse",
+    "title": "Trapped in Metaverse",
+    "description": "대학생이 여러 세계를 넘나드는 메타버스 탈출 게임.",
+    "categories": ["adventure"],
+    "tags": ["메타버스", "탈출"],
+    "image": "/assets/projects/trapped-in-metaverse.webp",
+    "image_width": 960,
+    "image_height": 540,
+    "links": {
+      "results": "https://thon.khlug.org/about/2022"
+    }
+  },
+  {
+    "id": "portfolia",
+    "title": "PORTFOLIA",
+    "description": "가상 전시 공간에서 포트폴리오를 꾸미고 공유하는 메타버스 플랫폼.",
+    "categories": ["simulation"],
+    "tags": ["3D", "메타버스", "Unity"],
+    "image": "/assets/projects/portfolia.webp",
+    "image_width": 638,
+    "image_height": 479,
+    "links": {
+      "itch": "https://syiee.itch.io/portfolia",
+      "github": "https://github.com/SYiee/Portfolia",
+      "results": "https://thon.khlug.org/about/2022"
+    }
+  },
+  {
+    "id": "dungeon-and-signal",
+    "title": "Dungeon and Signal",
+    "description": "팀을 구성하고 자동 전투로 몬스터와 맞서는 전략 게임.",
+    "categories": ["custom-strategy"],
+    "tags": ["오토 배틀", "팀 빌딩"],
+    "image": "/assets/projects/dungeon-and-signal.webp",
+    "image_width": 960,
+    "image_height": 540,
+    "links": {
+      "results": "https://swedu.khu.ac.kr/bbs/board.php?bo_table=07_02&wr_id=465",
+      "coverage": "https://www.khua.or.kr/bbs/board.php?bo_table=almamater&wr_id=2388"
+    }
+  }
+]

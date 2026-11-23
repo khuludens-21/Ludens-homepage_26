@@ -1,0 +1,19 @@
+LUDENS editable website export — 2026-11-05
+
+Club information, photographs, project artwork, project videos, award records
+and sponsor marks originate from the public LUDENS website supplied for this
+redesign: https://khuludens.com/
+The media and project materials remain credited to LUDENS and their creators.
+The asset folder includes the complete supplied website media collection,
+including some assets retained from earlier design versions.
+
+Current interface: static HTML, CSS and JavaScript, with a Python standard-
+library page builder and local preview launcher.
+
+Rounded font: NanumSquareRound Bold, NAVER Corporation / Sandoll Communications,
+converted to full WOFF and renamed internally to Ludens Round under SIL OFL 1.1.
+All original glyph outlines are preserved. The original copyright and license
+are retained in dist/assets/LUDENS-ROUND-LICENSE.txt and the font metadata.
+
+The original Barlow and Noto font assets and their respective OFL notices are
+also retained in dist/assets/BARLOW-LICENSE.txt and dist/assets/NOTO-LICENSE.txt.

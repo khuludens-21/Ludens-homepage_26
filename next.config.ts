@@ -1,47 +1,60 @@
 import type { NextConfig } from "next";
-import nextMDX from "@next/mdx";
+import activities from "./website/content/activities.json";
 
-/** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
-  /* config options here */
-  pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-  webpack(config) {
-    config.module.rules.push({
-      test: /\.svg$/,
-      use: ["@svgr/webpack", "url-loader"],
-    });
-
-    return config;
-  },
   reactStrictMode: true,
-  // Suppress hydration warnings caused by browser extensions
-  // onRecoverableError: (error: any) => {
-  //   if (error.message.includes('Hydration')) {
-  //     console.log('Suppressing hydration error:', error.message);
-  //   } else {
-  //     throw error;
-  //   }
-  // },
-};
-
-module.exports = {
-  async redirects() {
+  // Production uses GitHub storage; local drafts and env files are never assets.
+  outputFileTracingExcludes: {
+    "/*": [".ludens-admin/**/*", ".env*", ".git/**/*"],
+  },
+  async headers() {
+    const adminHeaders = [
+      { key: "X-Frame-Options", value: "DENY" },
+      {
+        key: "Content-Security-Policy",
+        value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+      },
+      { key: "Referrer-Policy", value: "same-origin" },
+    ];
     return [
       {
-        source: "/",
-        destination: "/about",
-        permanent: true,
+        source: "/:path*",
+        headers: [{ key: "X-Content-Type-Options", value: "nosniff" }],
       },
+      { source: "/admin/:path*", headers: adminHeaders },
+      { source: "/api/admin/:path*", headers: adminHeaders },
+    ];
+  },
+  async rewrites() {
+    if (process.env.NODE_ENV !== "production") return [];
+    // A local checkout may contain generated previews in public/.
+    // Resolve these requests before Next checks for static files.
+    return {
+      beforeFiles: [
+        {
+          source: "/__mobile-:preview([a-z]+)\\.html",
+          destination: "/_not-found",
+        },
+        {
+          source: "/__mobile-preview.css",
+          destination: "/_not-found",
+        },
+      ],
+    };
+  },
+  async redirects() {
+    const activityRedirects = activities
+      .filter((a) => a.sourceId && a.sourceId !== a.id)
+      .map((a) => ({
+        source: `/activity/${a.sourceId}`,
+        destination: `/activity/${a.id}`,
+        permanent: true,
+      }));
+    return [
+      { source: "/favicon.ico", destination: "/assets/ludens-controller.ico", permanent: false },
+      ...activityRedirects,
     ];
   },
 };
 
-const withMDX = nextMDX({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: [],
-    rehypePlugins: [],
-  }
-})
-
-export default withMDX(nextConfig);
+export default nextConfig;

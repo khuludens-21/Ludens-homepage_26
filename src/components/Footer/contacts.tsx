@@ -6,7 +6,7 @@ import mailLogo from '../../assets/icons/mail.svg';
 import instagramLogo from '../../assets/icons/instagram.svg';
 import youtubeLogo from '../../assets/icons/youtube.svg';
 import notionLogo from '../../assets/icons/notion.svg';
-import { LUDENS_EMAIL, LUDENS_INSTAGRAM, LUDENS_YOUTUBE, LUDENS_NOTION } from '@/constants/ludens';
+import { LUDENS_INSTAGRAM, LUDENS_YOUTUBE, LUDENS_NOTION } from '@/constants/ludens';
 
 function Contacts() {
   // 모달창 열림/닫힘 상태 관리

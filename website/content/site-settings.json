@@ -1,0 +1,28 @@
+{
+  "site_url": "https://khuludens.com",
+  "hero_image": "/assets/activity/activity-35.webp",
+  "hero_alt": "노트북을 앞에 두고 팀 프로젝트를 논의하는 루덴스 부원들",
+  "hero_images": [
+    { "image": "/assets/hero/betterground.webp", "alt": "베터그라운드 행사에 참여한 루덴스 부원들의 단체사진", "position": "center 58%" },
+    { "image": "/assets/activity/activity-53.webp", "alt": "언리얼 페스트에 참여한 루덴스 부원들의 단체사진", "position": "center 58%" },
+    { "image": "/assets/activity/activity-40.webp", "alt": "펄어비스를 방문한 루덴스 부원들의 단체사진", "position": "center 60%" }
+  ],
+  "join_images": [
+    { "image": "/assets/hero/join-project-presentations.webp", "alt": "루덴스 부원들이 팀 프로젝트 발표를 듣는 모습", "position": "center 68%" },
+    { "image": "/assets/hero/join-development-seminar.webp", "alt": "루덴스 세미나에서 개발 과정 문서화를 발표하는 모습", "position": "center 60%" }
+  ],
+  "project_genres": [
+    { "id": "custom-strategy", "label": "전략" }
+  ],
+  "home_stats": [
+    { "label": "루덴스가 시작한 지", "value": "6년" },
+    { "label": "교내외 공모전 수상", "value": "30회" },
+    { "label": "진행한 프로젝트", "value": "20개↑" },
+    { "label": "누적 부원 수", "value": "350명+" }
+  ],
+  "featured_projects": [
+    "wizard",
+    "sketcheez",
+    "jeonuchi"
+  ]
+}

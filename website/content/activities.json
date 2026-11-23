@@ -1,0 +1,1110 @@
+[
+  {
+    "id": "activity-58",
+    "sourceId": "58",
+    "title": "홍대 교류회",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "11기"
+    ],
+    "generationNumbers": [
+      11
+    ],
+    "date": "2026.10.09",
+    "dateStart": "2026-10-09",
+    "dateEnd": null,
+    "description": "홍대 게임 제작 동아리와 교류회 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-58.webp"
+  },
+  {
+    "id": "activity-57",
+    "sourceId": "57",
+    "title": "학기프로젝트 네트워킹 데이",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "11기"
+    ],
+    "generationNumbers": [
+      11
+    ],
+    "date": "2026.10.02",
+    "dateStart": "2026-10-02",
+    "dateEnd": null,
+    "description": "학기프로젝트 팀 빌딩 및 설명",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-57.webp"
+  },
+  {
+    "id": "activity-56",
+    "sourceId": "56",
+    "title": "축제부스",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "11기"
+    ],
+    "generationNumbers": [
+      11
+    ],
+    "date": "2026.09.28-2026.09.29",
+    "dateStart": "2026-09-28",
+    "dateEnd": "2026-09-29",
+    "description": "아델란테 축제 부스",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-56.webp"
+  },
+  {
+    "id": "activity-55",
+    "sourceId": "55",
+    "title": "베터그라운드 멘토링 데이 2차",
+    "category": "기타",
+    "categoryId": "other",
+    "cohorts": [
+      "11기"
+    ],
+    "generationNumbers": [
+      11
+    ],
+    "date": "2026.09.13",
+    "dateStart": "2026-09-13",
+    "dateEnd": null,
+    "description": "베터그라운드 멘토링",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-55.webp"
+  },
+  {
+    "id": "activity-54",
+    "sourceId": "54",
+    "title": "개강총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "11기"
+    ],
+    "generationNumbers": [
+      11
+    ],
+    "date": "2026.09.11",
+    "dateStart": "2026-09-11",
+    "dateEnd": null,
+    "description": "개강총회 및 뒷풀이",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-54.webp"
+  },
+  {
+    "id": "activity-53",
+    "sourceId": "53",
+    "title": "언리얼 페스트",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.08.21",
+    "dateStart": "2026-08-21",
+    "dateEnd": null,
+    "description": "언리얼 페스트 서울 2026 참관",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-53.webp"
+  },
+  {
+    "id": "activity-52",
+    "sourceId": "52",
+    "title": "베터그라운드 밋업 캠프",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.08.08",
+    "dateStart": "2026-08-08",
+    "dateEnd": null,
+    "description": "크래프톤 주최 대학 게임동아리 지원 사업 운영진 모임",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-52.webp"
+  },
+  {
+    "id": "activity-51",
+    "sourceId": "51",
+    "title": "연간 프로젝트 중간 발표회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.08.07",
+    "dateStart": "2026-08-07",
+    "dateEnd": null,
+    "description": "연간 프로젝트 발표 및 라운드 테이블 세션에서 피드백 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-51.webp"
+  },
+  {
+    "id": "activity-50",
+    "sourceId": "50",
+    "title": "베터그라운드 멘토링",
+    "category": "기타",
+    "categoryId": "other",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.08.03-2026.08.05",
+    "dateStart": "2026-08-03",
+    "dateEnd": "2026-08-05",
+    "description": "베터그라운드 멘토링 프로그램 참여",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-50.webp"
+  },
+  {
+    "id": "activity-49",
+    "sourceId": "49",
+    "title": "여름 방학 개발 캠프",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.07.01 - 2026.08.01",
+    "dateStart": "2026-07-01",
+    "dateEnd": "2026-08-01",
+    "description": "여름 방학 동안 4회차에 걸쳐 진행한 디스코드 스터디 ",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-49.webp"
+  },
+  {
+    "id": "activity-48",
+    "sourceId": "48",
+    "title": "10기 종강총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.06.24",
+    "dateStart": "2026-06-24",
+    "dateEnd": null,
+    "description": "10기 활동 회고, 여름방학 활동 안내, 11기 활동 예고",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-48.webp"
+  },
+  {
+    "id": "activity-47",
+    "sourceId": "47",
+    "title": "6월 정기총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.06.04",
+    "dateStart": "2026-06-04",
+    "dateEnd": null,
+    "description": "5월 결산 및 6월 예정활동 공유, 세미나 발표",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-47.webp"
+  },
+  {
+    "id": "activity-46",
+    "sourceId": "46",
+    "title": "베터그라운드 멘토링 데이",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.05.30",
+    "dateStart": "2026-05-30",
+    "dateEnd": null,
+    "description": "크래프톤 주최 대학 게임동아리 지원 사업",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-46.webp"
+  },
+  {
+    "id": "activity-45",
+    "sourceId": "45",
+    "title": "루덴스 가챠샵",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.05.27 - 2026.05.28",
+    "dateStart": "2026-05-27",
+    "dateEnd": "2026-05-28",
+    "description": "2026-1학기 축제 부스",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-45.webp"
+  },
+  {
+    "id": "activity-44",
+    "sourceId": "44",
+    "title": "언리얼 스터디",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.05.06 - 2026.05.13",
+    "dateStart": "2026-05-06",
+    "dateEnd": "2026-05-13",
+    "description": "언리얼 엔진 스터디",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-44.webp"
+  },
+  {
+    "id": "activity-43",
+    "sourceId": "43",
+    "title": "5월 정기총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.05.07",
+    "dateStart": "2026-05-07",
+    "dateEnd": null,
+    "description": "4월 결산 및 5월 예정 활동 소개",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-43.webp"
+  },
+  {
+    "id": "activity-42",
+    "sourceId": "42",
+    "title": "동아리 교류회",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.04.28",
+    "dateStart": "2026-04-28",
+    "dateEnd": null,
+    "description": "디비전,무빗,리파인 교류회",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-42.webp"
+  },
+  {
+    "id": "activity-41",
+    "sourceId": "41",
+    "title": "연합 사막",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.04.10",
+    "dateStart": "2026-04-10",
+    "dateEnd": null,
+    "description": "루덴스 x 디비전 연합 사막 행사",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-41.webp"
+  },
+  {
+    "id": "activity-40",
+    "sourceId": "40",
+    "title": "펄어비스 커피챗",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.04.03",
+    "dateStart": "2026-04-03",
+    "dateEnd": null,
+    "description": "펄어비스 사옥 탐방 및 현직자 인터뷰",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-40.webp"
+  },
+  {
+    "id": "activity-39",
+    "sourceId": "39",
+    "title": "4월 정기총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.04.02",
+    "dateStart": "2026-04-02",
+    "dateEnd": null,
+    "description": "4월 예정 활동 공유 및 세미나 발표",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-39.webp"
+  },
+  {
+    "id": "activity-38",
+    "sourceId": "38",
+    "title": "연합 파이썬 스터디",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.03.09 - 2026.03.30",
+    "dateStart": "2026-03-09",
+    "dateEnd": "2026-03-30",
+    "description": "학생회 x 루덴스 x 하이퍼 연합 파이썬 스터디",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-38.webp"
+  },
+  {
+    "id": "activity-37",
+    "sourceId": "37",
+    "title": "26-1 MT",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.03.27 - 2026.03.28",
+    "dateStart": "2026-03-27",
+    "dateEnd": "2026-03-28",
+    "description": "MT",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-37.webp"
+  },
+  {
+    "id": "activity-36",
+    "sourceId": "36",
+    "title": "유니티 스터디",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.03.24 - 2026.03.26",
+    "dateStart": "2026-03-24",
+    "dateEnd": "2026-03-26",
+    "description": "서버 시스템 기업 '뒤끝'지원 유니티 스터디",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-36.webp"
+  },
+  {
+    "id": "activity-35",
+    "sourceId": "35",
+    "title": "연간 프로젝트 네트워킹 데이",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.03.19",
+    "dateStart": "2026-03-19",
+    "dateEnd": null,
+    "description": "연간 프로젝트 사전 모임",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-35.webp"
+  },
+  {
+    "id": "activity-34",
+    "sourceId": "34",
+    "title": "10기 개강총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "10기"
+    ],
+    "generationNumbers": [
+      10
+    ],
+    "date": "2026.03.05",
+    "dateStart": "2026-03-05",
+    "dateEnd": null,
+    "description": "10기 활동 소개 및 필수활동 안내",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-34.webp"
+  },
+  {
+    "id": "activity-33",
+    "sourceId": "33",
+    "title": "겨울방학 백준 챌린지",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "9기"
+    ],
+    "generationNumbers": [
+      9
+    ],
+    "date": "2026.01.18 - 2026.02.28",
+    "dateStart": "2026-01-18",
+    "dateEnd": "2026-02-28",
+    "description": "백준에서 매일 최소 한 문제씩 문제를 풀고 인증",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-33.webp"
+  },
+  {
+    "id": "activity-32",
+    "sourceId": "32",
+    "title": "9기 게임 제작 발표회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "9기"
+    ],
+    "generationNumbers": [
+      9
+    ],
+    "date": "2025.12.19",
+    "dateStart": "2025-12-19",
+    "dateEnd": null,
+    "description": "한 학기 동안 만든 게임을 서로 플레이 하며 평가 및 게임 체험",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-32.webp"
+  },
+  {
+    "id": "activity-31",
+    "sourceId": "31",
+    "title": "BEAVER ROCKS 견학",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "9기"
+    ],
+    "generationNumbers": [
+      9
+    ],
+    "date": "2025.12.06",
+    "dateStart": "2025-12-06",
+    "dateEnd": null,
+    "description": "인디게임 컬처 페스티벌 BEAVER ROCKS 견학",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-31.webp"
+  },
+  {
+    "id": "activity-30",
+    "sourceId": "30",
+    "title": "12월 정기총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "9기"
+    ],
+    "generationNumbers": [
+      9
+    ],
+    "date": "2025.12.04",
+    "dateStart": "2025-12-04",
+    "dateEnd": null,
+    "description": "부원들의 세미나 및 12월 게임제작발표회 홍보",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-30.webp"
+  },
+  {
+    "id": "activity-29",
+    "sourceId": "29",
+    "title": "11월 정기총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "9기"
+    ],
+    "generationNumbers": [
+      9
+    ],
+    "date": "2025.11.06",
+    "dateStart": "2025-11-06",
+    "dateEnd": null,
+    "description": "동아리 활동 점검 및 활동 소개",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-29.webp"
+  },
+  {
+    "id": "activity-28",
+    "sourceId": "28",
+    "title": "10월 정기총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "9기"
+    ],
+    "generationNumbers": [
+      9
+    ],
+    "date": "2025.10.02",
+    "dateStart": "2025-10-02",
+    "dateEnd": null,
+    "description": "동아리 활동 점검 및 활동 소개",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-28.webp"
+  },
+  {
+    "id": "activity-27",
+    "sourceId": "27",
+    "title": "9기 개강총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "9기"
+    ],
+    "generationNumbers": [
+      9
+    ],
+    "date": "2025.09.08",
+    "dateStart": "2025-09-08",
+    "dateEnd": null,
+    "description": "동아리 활동 소개 및 점검",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-27.webp"
+  },
+  {
+    "id": "activity-26",
+    "sourceId": "26",
+    "title": "연합 알고리즘 스터디",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "8기",
+      "9기"
+    ],
+    "generationNumbers": [
+      8,
+      9
+    ],
+    "date": "2025.12.12",
+    "dateStart": "2025-12-12",
+    "dateEnd": null,
+    "description": "알고리즘 동아리 KHUA 주관 연합 알고리즘 스터디",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-26.webp"
+  },
+  {
+    "id": "activity-25",
+    "sourceId": "25",
+    "title": "8기 게임 제작 발표회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.09.08",
+    "dateStart": "2025-09-08",
+    "dateEnd": null,
+    "description": "8기 기간 동안 제작한 게임을 발표하는 행사 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-25.webp"
+  },
+  {
+    "id": "activity-24",
+    "sourceId": "24",
+    "title": "언리얼 페스타 서울 2025",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.08.25 - 2025.08.26",
+    "dateStart": "2025-08-25",
+    "dateEnd": "2025-08-26",
+    "description": "다양한 산업 분야에서 사용되는 언리얼 엔진 기술 경험",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-24.webp"
+  },
+  {
+    "id": "activity-23",
+    "sourceId": "23",
+    "title": "언리얼 스터디",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.07.14 - 2025.08.04",
+    "dateStart": "2025-07-14",
+    "dateEnd": "2025-08-04",
+    "description": "언리얼 에디터의 기본적인 개념 학습",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-23.webp"
+  },
+  {
+    "id": "activity-22",
+    "sourceId": "22",
+    "title": "4월 정기총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.04.03",
+    "dateStart": "2025-04-03",
+    "dateEnd": null,
+    "description": "4월 정기 총회 및 동아리 스티커 배부",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-22.webp"
+  },
+  {
+    "id": "activity-21",
+    "sourceId": "21",
+    "title": "25-1 MT",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.03.28 - 2025.03.29",
+    "dateStart": "2025-03-28",
+    "dateEnd": "2025-03-29",
+    "description": "부원들과 친목 활동 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-21.webp"
+  },
+  {
+    "id": "activity-20",
+    "sourceId": "20",
+    "title": "펄어비스 사옥 방문",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.03.21",
+    "dateStart": "2025-03-21",
+    "dateEnd": null,
+    "description": "기업 컨택 활동 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-20.webp"
+  },
+  {
+    "id": "activity-19",
+    "sourceId": "19",
+    "title": "유니티 스터디",
+    "category": "학술활동",
+    "categoryId": "academic",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.03.19 - 2025.04.09",
+    "dateStart": "2025-03-19",
+    "dateEnd": "2025-04-09",
+    "description": "기초 유니티 엔진 개념 학습 활동",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-19.webp"
+  },
+  {
+    "id": "activity-18",
+    "sourceId": "18",
+    "title": "리턴 얼라이브 대회",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.03.17",
+    "dateStart": "2025-03-17",
+    "dateEnd": null,
+    "description": "KOG사의 '리턴 얼라이브' 대회 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-18.webp"
+  },
+  {
+    "id": "activity-17",
+    "sourceId": "17",
+    "title": "8기 개강총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.03.06",
+    "dateStart": "2025-03-06",
+    "dateEnd": null,
+    "description": "동아리 소개 및 활동 안내",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-17.webp"
+  },
+  {
+    "id": "activity-16",
+    "sourceId": "16",
+    "title": "연합 파이썬 스터디",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "8기"
+    ],
+    "generationNumbers": [
+      8
+    ],
+    "date": "2025.03.02",
+    "dateStart": "2025-03-02",
+    "dateEnd": null,
+    "description": "루덴스 X 하이퍼 연합 파이썬 스터디",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-16.webp"
+  },
+  {
+    "id": "activity-15",
+    "sourceId": "15",
+    "title": "7기 정기총회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "7기"
+    ],
+    "generationNumbers": [
+      7
+    ],
+    "date": "2024.09.04",
+    "dateStart": "2024-09-04",
+    "dateEnd": null,
+    "description": "동아리 활동 보고 및 발표",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-15.webp"
+  },
+  {
+    "id": "activity-14",
+    "sourceId": "14",
+    "title": "스마일게이트 견학",
+    "category": "기타",
+    "categoryId": "other",
+    "cohorts": [
+      "7기"
+    ],
+    "generationNumbers": [
+      7
+    ],
+    "date": "2024.08.29",
+    "dateStart": "2024-08-29",
+    "dateEnd": null,
+    "description": "게임 업계 방문 및 현업자 Q&A",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-14.webp"
+  },
+  {
+    "id": "activity-13",
+    "sourceId": "13",
+    "title": "24-2 Ludens 게임 제작 발표회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "7기"
+    ],
+    "generationNumbers": [
+      7
+    ],
+    "date": "2024.12.20",
+    "dateStart": "2024-12-20",
+    "dateEnd": null,
+    "description": "프로젝트 회고 세미나",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-13.webp"
+  },
+  {
+    "id": "activity-12",
+    "sourceId": "12",
+    "title": "24-1 개강총회",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "6기"
+    ],
+    "generationNumbers": [
+      6
+    ],
+    "date": "2024.03.07",
+    "dateStart": "2024-03-07",
+    "dateEnd": null,
+    "description": "개강 총회",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-12.webp"
+  },
+  {
+    "id": "activity-11",
+    "sourceId": "11",
+    "title": "24-1 아주대 게임 교류회",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "6기"
+    ],
+    "generationNumbers": [
+      6
+    ],
+    "date": "2024.05.24",
+    "dateStart": "2024-05-24",
+    "dateEnd": null,
+    "description": "아주대 게임 제작 동아리 브레인스톰, TML과 게임 교류회",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-11.webp"
+  },
+  {
+    "id": "activity-10",
+    "sourceId": "10",
+    "title": "24-1 사막",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "6기"
+    ],
+    "generationNumbers": [
+      6
+    ],
+    "date": "2024.04.05",
+    "dateStart": "2024-04-05",
+    "dateEnd": null,
+    "description": "1년에 1번, 벚꽃과 함께하는 사막",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-10.webp"
+  },
+  {
+    "id": "activity-9",
+    "sourceId": "9",
+    "title": "2024 Summer Unreal Study",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "6기",
+      "7기"
+    ],
+    "generationNumbers": [
+      6,
+      7
+    ],
+    "date": "2024.07.23 - 2024.08.09",
+    "dateStart": "2024-07-23",
+    "dateEnd": "2024-08-09",
+    "description": "여름방학 동안 진행한 언리얼 엔진5 입문 스터디",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-9.webp"
+  },
+  {
+    "id": "activity-8",
+    "sourceId": "8",
+    "title": "24-1 유니티 기초 세션",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "6기"
+    ],
+    "generationNumbers": [
+      6
+    ],
+    "date": "2024.03.15 - 2024.04.05",
+    "dateStart": "2024-03-15",
+    "dateEnd": "2024-04-05",
+    "description": "직접 수행하는 유니티 엔진 기본 익히기",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-8.webp"
+  },
+  {
+    "id": "activity-7",
+    "sourceId": "7",
+    "title": "24-1 유니티 심화 세션",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "6기"
+    ],
+    "generationNumbers": [
+      6
+    ],
+    "date": "2024.05.12 - 2024.05.26",
+    "dateStart": "2024-05-12",
+    "dateEnd": "2024-05-26",
+    "description": "Photon을 이용한 3D 레이싱 멀티 게임 제작",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-7.webp"
+  },
+  {
+    "id": "activity-6",
+    "sourceId": "6",
+    "title": "24-1 컴투스 인턴십 채용 설명회",
+    "category": "행사",
+    "categoryId": "event",
+    "cohorts": [
+      "6기"
+    ],
+    "generationNumbers": [
+      6
+    ],
+    "date": "2024.03.15 - 2024.04.05",
+    "dateStart": "2024-03-15",
+    "dateEnd": "2024-04-05",
+    "date_as_recorded": true,
+    "description": "",
+    "source_description": "직접 수행하는 유니티 엔진 기본 익히기",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-6.webp"
+  },
+  {
+    "id": "activity-5",
+    "sourceId": "5",
+    "title": "24-1 MT",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "6기"
+    ],
+    "generationNumbers": [
+      6
+    ],
+    "date": "2024.03.16",
+    "dateStart": "2024-03-16",
+    "dateEnd": null,
+    "description": "부원간의 네트워킹 및 단결 활동 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-5.webp"
+  },
+  {
+    "id": "activity-4",
+    "sourceId": "4",
+    "title": "24-1 알고리즘 스터디",
+    "category": "스터디",
+    "categoryId": "study",
+    "cohorts": [
+      "6기"
+    ],
+    "generationNumbers": [
+      6
+    ],
+    "date": "2024.03.04 - 2024.04.04",
+    "dateStart": "2024-03-04",
+    "dateEnd": "2024-04-04",
+    "description": "알고리즘 입문 스터디",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-4.webp"
+  },
+  {
+    "id": "activity-3",
+    "sourceId": "3",
+    "title": "이화여대 KING 게임 교류회",
+    "category": "세미나",
+    "categoryId": "seminar",
+    "cohorts": [
+      "5기"
+    ],
+    "generationNumbers": [
+      5
+    ],
+    "date": "2023.11.17",
+    "dateStart": "2023-11-17",
+    "dateEnd": null,
+    "description": "타대학 게임 제작 동아리와의 교류회 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-3.webp"
+  },
+  {
+    "id": "activity-2",
+    "sourceId": "2",
+    "title": "23-2 MT",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "5기"
+    ],
+    "generationNumbers": [
+      5
+    ],
+    "date": "2023.11.03 - 2023.11.04",
+    "dateStart": "2023-11-03",
+    "dateEnd": "2023-11-04",
+    "description": "부원들과 재밌는 MT 활동 진행",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-2.webp"
+  },
+  {
+    "id": "activity-1",
+    "sourceId": "1",
+    "title": "23-2 축제부스",
+    "category": "친목활동",
+    "categoryId": "community",
+    "cohorts": [
+      "5기"
+    ],
+    "generationNumbers": [
+      5
+    ],
+    "date": "2023.09.19",
+    "dateStart": "2023-09-19",
+    "dateEnd": null,
+    "description": "제작한 게임으로 축제 부스 운영",
+    "source": "https://khuludens.com/activity",
+    "image": "assets/activity/activity-1.webp"
+  }
+]

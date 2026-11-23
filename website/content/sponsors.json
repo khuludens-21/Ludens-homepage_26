@@ -1,0 +1,95 @@
+{
+  "sponsors": [
+    {
+      "id": "khu",
+      "name": "경희대학교",
+      "url": "https://software.khu.ac.kr/",
+      "web_image": "assets/sponsor/khu.webp",
+      "width": 640,
+      "height": 155,
+      "suggested_surface": "light",
+      "image_source": "https://khuludens.com/_next/static/media/khu.2fb42ae6.png"
+    },
+    {
+      "id": "pearl-abyss",
+      "name": "펄어비스",
+      "url": "https://www.pearlabyss.com/",
+      "web_image": "assets/sponsor/pearl-abyss.webp",
+      "width": 562,
+      "height": 260,
+      "suggested_surface": "light",
+      "image_source": "https://khuludens.com/_next/static/media/pearlAbyss.c421f7d4.png"
+    },
+    {
+      "id": "smilegate-futurelab",
+      "name": "스마일게이트 퓨처랩",
+      "url": "https://futurelab.center/",
+      "web_image": "assets/sponsor/smilegate-futurelab.webp",
+      "width": 640,
+      "height": 132,
+      "suggested_surface": "dark",
+      "image_source": "https://khuludens.com/_next/static/media/smilegate.6632920f.png"
+    },
+    {
+      "id": "kog",
+      "name": "KOG",
+      "url": "https://www.kog.co.kr/",
+      "web_image": "assets/sponsor/kog.webp",
+      "width": 462,
+      "height": 260,
+      "suggested_surface": "dark",
+      "image_source": "https://khuludens.com/_next/static/media/kog.63893a80.png"
+    },
+    {
+      "id": "backend",
+      "name": "뒤끝",
+      "url": "https://backnd.com/ko/",
+      "web_image": "assets/sponsor/backend.webp",
+      "width": 640,
+      "height": 140,
+      "suggested_surface": "dark",
+      "image_source": "https://khuludens.com/_next/static/media/BackEnd.22ba5847.png"
+    },
+    {
+      "id": "lemon-sound",
+      "name": "레몬사운드",
+      "url": "https://www.lemonsound.co/",
+      "web_image": "assets/sponsor/lemon-sound.webp",
+      "width": 640,
+      "height": 257,
+      "suggested_surface": "dark",
+      "image_source": "https://khuludens.com/_next/static/media/LemonSound.38e409e1.png"
+    },
+    {
+      "id": "krafton",
+      "name": "크래프톤",
+      "url": "https://www.krafton.com/",
+      "web_image": "assets/sponsor/krafton.webp",
+      "width": 294,
+      "height": 260,
+      "suggested_surface": "dark",
+      "image_source": "https://khuludens.com/_next/static/media/krafton.bd576b79.png"
+    }
+  ],
+  "inquiry": {
+    "contact": {
+      "email": "tlsgur0427@khu.ac.kr",
+      "phone": "010-8920-0427",
+      "kakao": "https://open.kakao.com/o/sDlXLrbi"
+    }
+  },
+  "president": {
+    "name": "권신혁",
+    "url": "https://github.com/sinhyeok04"
+  },
+  "external_channels": {
+    "instagram": "https://www.instagram.com/khu_ludens/",
+    "youtube": "https://www.youtube.com/channel/UCtqRouwACBVB9wtfVSfZA2g",
+    "notion_header": "https://subsequent-marsupial-867.notion.site/Ludens-5115af80635f4c8da7a12ad6c8aa5a09?source=copy_link",
+    "notion_footer": "https://bit.ly/KHU_Ludens"
+  },
+  "application": {
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSf9b7GRrLJCc1Wt_NH0NbGjli8qyswK7tUkTUX3lOyDn5PC1A/viewform"
+  },
+  "source_page": "https://khuludens.com/sponsor"
+}

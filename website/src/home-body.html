@@ -1,0 +1,42 @@
+<section class="home-hero" id="top" aria-labelledby="home-title">
+  <div class="home-hero-photo" role="img" aria-label="루덴스 부원들의 활동 사진"></div>
+  <div class="home-hero-content section-shell">
+    <p class="home-identity">경희대학교 게임 제작 동아리</p>
+    <h1 id="home-title">열정으로 이루는<br>도전, 성장</h1>
+    <div class="home-intro"><p class="home-since">Since 2021.07.07</p><p>루덴스는 경희대학교 소프트웨어융합학과 게임콘텐츠트랙 학생들이 모여 시작한 동아리입니다.</p><p>기획, 디자인, 개발 등 게임의 전반적인 과정을 경험할 수 있으며, 부원들이 열정을 가지고 성장할 수 있도록 지원합니다.</p></div>
+  </div>
+  <p class="hero-scroll-cue">아래로 스크롤해주세요 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></p>
+</section>
+<section class="home-stats section-shell" id="club-stats" aria-label="숫자로 보는 루덴스"><dl>{{STATS}}</dl></section>
+<section class="home-section home-activities section-shell" id="activities" aria-labelledby="activities-title">
+  <div class="home-section-heading"><div><h2 id="activities-title">{{ACTIVITY_TITLE}}</h2><p>{{ACTIVITY_HOME_DESCRIPTION}}</p></div></div>
+  <div class="home-activity-grid">
+    <article class="home-activity">{{STUDY_IMAGE}}<h3>게임 개발 스터디</h3><p>Unity와 Unreal 등 게임 제작에 필요한 기초를 함께 익힙니다.</p></article>
+    <article class="home-activity">{{TEAM_IMAGE}}<h3>팀 프로젝트와 제작 발표회</h3><p>팀을 이루어 게임을 만들고, 서로 플레이하며 피드백을 나눕니다.</p></article>
+    <article class="home-activity">{{INDUSTRY_IMAGE}}<h3>게임 업계와 교류</h3><p>게임 회사 견학과 현직자 만남으로 새로운 경험을 쌓습니다.</p></article>
+    <article class="home-activity">{{COMMUNITY_IMAGE}}<h3>친목 활동</h3><p>MT와 개강총회 등 함께 어울리는 자리에서 부원들과 친목을 다집니다.</p></article>
+  </div>
+  <div class="home-section-footer"><a class="section-link" href="/activity/">전체 활동 보기 <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="home-section home-portfolio section-shell" id="portfolio" aria-labelledby="portfolio-title">
+  <div class="home-section-heading"><div><h2 id="portfolio-title">{{PROJECT_TITLE}}</h2><p>{{PROJECT_DESCRIPTION}}</p></div></div>
+  {{AWARDS}}
+  <h2 class="home-projects-title">프로젝트</h2>
+  <div class="home-project-strip"><div class="home-project-rail" role="region" aria-label="전체 프로젝트 썸네일, 가로로 드래그해서 살펴보기" aria-describedby="project-strip-instructions"><div class="home-project-track">{{PROJECTS}}</div></div><p class="project-strip-hint" id="project-strip-instructions">끌어서 넘기기<br><span>클릭해서 프로젝트 확인하기</span></p></div>
+  <div class="home-section-footer"><a class="section-link" href="/project/">전체 포트폴리오 <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="home-section home-curriculum section-shell" id="curriculum" aria-labelledby="curriculum-title">
+  <div class="home-section-heading"><div><h2 id="curriculum-title">Curriculum</h2><p>기초를 배우는 첫걸음부터 하나의 게임을 완성하기까지, 루덴스가 함께하며 성장을 돕습니다.</p></div></div>
+  <ol class="curriculum-list">
+    <li><span class="curriculum-step" aria-hidden="true">01</span><div><h3>기초 &amp; 심화 스터디</h3><p>Unity·Unreal 스터디로 게임 제작의 기본을 익힙니다.</p></div></li>
+    <li><span class="curriculum-step" aria-hidden="true">02</span><div><h3>네트워킹</h3><p>네트워킹을 통해 함께 만들 팀을 구성합니다.</p></div></li>
+    <li><span class="curriculum-step" aria-hidden="true">03</span><div><h3>게임 제작</h3><p>기획·디자인·개발을 연결해 팀 프로젝트를 진행합니다.</p></div></li>
+    <li><span class="curriculum-step" aria-hidden="true">04</span><div><h3>제작 발표회</h3><p>직접 제작한 게임을 서로 공유하며 같이 플레이합니다.</p></div></li>
+  </ol>
+</section>
+<section class="home-section home-sponsors section-shell" id="sponsors" aria-labelledby="sponsors-title">
+  <div class="home-section-heading"><div><h2 id="sponsors-title">{{SPONSOR_TITLE}}</h2><p>{{SPONSOR_DESCRIPTION}}</p></div></div>
+  <div class="home-sponsor-grid">{{SPONSORS}}</div>
+  <div class="home-sponsor-contact"><p>루덴스와 함께하고 싶으신가요?</p><a class="section-link" href="/sponsor/">후원 문의 <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="home-join section-shell" aria-labelledby="home-join-title"><div class="home-join-photo" role="img" aria-label="루덴스 부원들의 활동 사진"></div><div><h2 id="home-join-title">{{JOIN_TITLE}}</h2></div><a class="primary-action" href="{{FORM}}" target="_blank" rel="noopener noreferrer">지원하기</a></section>

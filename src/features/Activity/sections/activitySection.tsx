@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import { Pagination } from "@/components/common/Pagination";
@@ -17,21 +17,9 @@ const ITEMS_PER_PAGE = 9;
 
 export default function ActivitySection() {
   const [currentTab, setCurrentTab] = useState<string>(ALL_TAB);
-  const [selectedActivityList, setSelectedActivityList] =
-    useState(ACTIVITY_LIST);
   const [currentPage, setCurrentPage] = useState<number>(FIRST_PAGE);
-  useEffect(() => {
-    setCurrentPage(1);
-    if (currentTab === ALL_TAB) {
-      setSelectedActivityList(ACTIVITY_LIST);
-    } else {
-      const selectedActivities = getCurrentActivities(
-        ACTIVITY_LIST,
-        currentTab
-      );
-      setSelectedActivityList(selectedActivities);
-    }
-  }, [currentTab]);
+  const selectedActivityList = currentTab === ALL_TAB ? ACTIVITY_LIST : getCurrentActivities(ACTIVITY_LIST,currentTab);
+  const selectTab = (tab:string) => { setCurrentTab(tab); setCurrentPage(FIRST_PAGE); };
 
   const onClickPage = (page: number) => {
     setCurrentPage(page);
@@ -42,7 +30,7 @@ export default function ActivitySection() {
       <div className="flex items-center justify-center">
         <FilterYearTab
           currentTab={currentTab}
-          setCurrentTab={setCurrentTab}
+          setCurrentTab={selectTab}
           tabList={YEAR_LIST}
         />
       </div>

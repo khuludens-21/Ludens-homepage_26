@@ -1,10 +1,10 @@
 import React, {
     ComponentPropsWithRef,
     useCallback,
-    useEffect,
-    useState
+    useSyncExternalStore
   } from 'react'
-  import { EmblaCarouselType } from 'embla-carousel'
+  import type { UseEmblaCarouselType } from 'embla-carousel-react'
+  type EmblaCarouselType = NonNullable<UseEmblaCarouselType[1]>
   
   type UsePrevNextButtonsType = {
     prevBtnDisabled: boolean
@@ -16,8 +16,13 @@ import React, {
   export const usePrevNextButtons = (
     emblaApi: EmblaCarouselType | undefined
   ): UsePrevNextButtonsType => {
-    const [prevBtnDisabled, setPrevBtnDisabled] = useState(true)
-    const [nextBtnDisabled, setNextBtnDisabled] = useState(true)
+    const subscribe = useCallback((notify:()=>void) => {
+      if (!emblaApi) return () => {};
+      emblaApi.on('reInit',notify).on('select',notify);
+      return () => { emblaApi.off('reInit',notify).off('select',notify); };
+    },[emblaApi]);
+    const prevBtnDisabled = useSyncExternalStore(subscribe,()=>!emblaApi?.canScrollPrev(),()=>true);
+    const nextBtnDisabled = useSyncExternalStore(subscribe,()=>!emblaApi?.canScrollNext(),()=>true);
   
     const onPrevButtonClick = useCallback(() => {
       if (!emblaApi) return
@@ -28,18 +33,6 @@ import React, {
       if (!emblaApi) return
       emblaApi.scrollNext()
     }, [emblaApi])
-  
-    const onSelect = useCallback((emblaApi: EmblaCarouselType) => {
-      setPrevBtnDisabled(!emblaApi.canScrollPrev())
-      setNextBtnDisabled(!emblaApi.canScrollNext())
-    }, [])
-  
-    useEffect(() => {
-      if (!emblaApi) return
-  
-      onSelect(emblaApi)
-      emblaApi.on('reInit', onSelect).on('select', onSelect)
-    }, [emblaApi, onSelect])
   
     return {
       prevBtnDisabled,
@@ -88,4 +81,3 @@ import React, {
       </button>
     )
   }
-  

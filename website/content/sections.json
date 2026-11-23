@@ -1,0 +1,19 @@
+{
+  "activity": {
+    "title": "Activities",
+    "description": "루덴스의 여러 활동을 확인해보세요",
+    "home_description": "루덴스는 다양한 분야의 스터디, 게임 제작 발표회와 같은 세미나, 대학 간 게임 교류회와 같은 행사 등 대내외 활동을 진행하고 있습니다. 더불어 MT 및 개강총회와 같은 친목의 자리 또한 활발히 마련하고 있습니다."
+  },
+  "project": {
+    "title": "Portfolio",
+    "description": "루덴스 부원들이 진행한 다양한 프로젝트를 확인해보세요"
+  },
+  "sponsor": {
+    "title": "Sponsors",
+    "description": "루덴스 운영에 도움을 주는 기업 및 기관입니다"
+  },
+  "join": {
+    "title": "게임에 열정을 가진 여러분을 기다립니다.",
+    "description": ""
+  }
+}
