@@ -20,6 +20,16 @@
     { "label": "진행한 프로젝트", "value": "20개↑" },
     { "label": "누적 부원 수", "value": "350명+" }
   ],
+  "brand_logos": [
+    {
+      "id": "controller-mono",
+      "name": "컨트롤러 로고 (흑백)",
+      "file": "/assets/brand/ludens-controller-mono.ai",
+      "filename": "N_컨트롤러_흑백.ai",
+      "preview": "/assets/brand/ludens-controller-mono.png",
+      "surface": "dark"
+    }
+  ],
   "featured_projects": [
     "wizard",
     "sketcheez",

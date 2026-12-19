@@ -608,19 +608,19 @@
   gap: 12px;
   margin-bottom: 20px;
 }
-.admin-shell fieldset.admin-sponsor-card {
+.admin-shell fieldset:is(.admin-sponsor-card, .admin-brand-logo-card) {
   border: 1px solid var(--admin-line);
   margin: 0;
 }
-.admin-sponsor-card .admin-card-media {
+:is(.admin-sponsor-card, .admin-brand-logo-card) .admin-card-media {
   aspect-ratio: 2.4;
   padding: 14px;
   background: #efefef;
 }
-.admin-sponsor-card .admin-card-media[data-surface="dark"] {
+:is(.admin-sponsor-card, .admin-brand-logo-card) .admin-card-media[data-surface="dark"] {
   background: #181818;
 }
-.admin-sponsor-card .admin-card-media img {
+:is(.admin-sponsor-card, .admin-brand-logo-card) .admin-card-media img {
   object-fit: contain;
 }
 .admin-sponsor-card .admin-upload {
@@ -631,6 +631,8 @@
 .admin-sponsor-card .admin-quiet {
   flex: 0 0 auto;
 }
+.admin-brand-logo-card .admin-heading-actions { flex-wrap: wrap; }
+.admin-logo-filename { overflow-wrap: anywhere; }
 .admin-thumbnail {
   aspect-ratio: 16/10;
   border-radius: 9px;

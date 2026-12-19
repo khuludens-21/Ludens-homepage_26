@@ -99,6 +99,19 @@ const homeProjects = [...settings.featured_projects.map(id => {
   return `<article class="home-project"><a class="home-project-thumbnail" href="/project/${escape(item.id)}" data-project="${escape(item.id)}" aria-label="${escape(item.title)}${awardCounts.get(item.id) ? ' 수상' : ''} 프로젝트 자세히 보기" data-title="${escape(item.title)}" data-description="${escape(item.home_description ?? item.description)}" draggable="false">${imageMarkup(withImage(item))}${awardCounts.get(item.id) ? awardBadge : ''}</a></article>`;
 }).join('');
 const stats = (settings.home_stats || []).map(item => `<div class="home-stat"><dt>${escape(item.label)}</dt><dd>${escape(item.value)}</dd></div>`).join('');
+const logoCards = (settings.brand_logos ?? []).map(({ name, file, filename, preview, surface }) => {
+  const originalPreview = preview === '/assets/brand/ludens-controller-mono.png';
+  const artwork = preview
+    ? `<div class="logo-download-preview${originalPreview ? ' logo-download-preview--controller' : ''}" data-surface="${escape(surface)}">
+        <img src="${escape(asset(preview))}" alt="" loading="lazy" decoding="async">
+      </div>`
+    : '';
+  return `<li class="logo-download-item">
+    ${artwork}
+    <h3>${escape(name)}</h3>
+    <a class="text-link" href="${escape(file)}" download="${escape(filename)}" aria-label="${escape(name)} AI 다운로드">AI 다운로드 <span aria-hidden="true">↓</span></a>
+  </li>`;
+}).join('');
 const years = ['all', ...[...new Set(awards.map(item => Number(item.year)))].sort((a, b) => b - a)];
 const yearButtons = years.map(year => `<button data-year="${year}" aria-pressed="${year === 'all'}"${year === 'all' ? ' class="is-active"' : ''}>${year === 'all' ? '전체' : year}</button>`).join('');
 const awardsSection = fill(template('awards-section'), { AWARD_YEARS: yearButtons, AWARD_CARDS: awards.map(renderAwardCard).join('') });
@@ -134,6 +147,9 @@ const definitions = {
   }],
   sponsor: [sections.sponsor.title, sections.sponsor.description, 'sponsor-body', { SPONSORS: sponsorCards() }],
   join: [sections.join.title, '루덴스 공식 지원서와 문의 채널을 안내합니다.', 'join-body', {}],
+  logos: ['루덴스 로고 다운로드', '루덴스 공식 로고의 Adobe Illustrator 원본과 브랜드 컬러, 로고 사용 안내를 확인할 수 있습니다.', 'logos-body', {
+    LOGOS: logoCards ? `<ul class="logo-download-list">${logoCards}</ul>` : '<p>등록된 로고가 없습니다.</p>',
+  }],
   error: ['페이지를 찾을 수 없습니다', '루덴스 홈페이지로 돌아가 주세요.', 'error-body', {}],
 };
 const pages = {};
@@ -208,6 +224,7 @@ const runtimes = {
   activity: [...shellScripts, 'website-runtime-activity-data.js', 'archive-load.js', 'activities.js', 'detail-media.js'],
   sponsor: shellScripts,
   join: shellScripts,
+  logos: shellScripts,
   error: shellScripts,
   detail: ['navigation.js', 'detail-page.js', 'detail-media.js'],
 };

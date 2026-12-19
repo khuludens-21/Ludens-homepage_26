@@ -21,6 +21,7 @@ export const contentFiles = {
 export const statePath = ".ludens-admin/workspace.enc";
 const draftMediaPrefix = ".ludens-admin/media/";
 const adminImagePattern = /^\/assets\/admin\/[a-f0-9-]+\.webp$/;
+export const draftAssetPattern = /^\/assets\/admin\/[a-f0-9-]+\.(?:ai|webp)$/;
 const maxStateBytes = 12 * 1024 * 1024;
 const blobUploadBatchSize = 4;
 // Media requests share only read-only snapshots. Mutation reads always remain fresh.
@@ -37,10 +38,10 @@ function checkMediaPath(image) {
     throw new AdminError("이미지를 찾을 수 없습니다.", 404);
 }
 function draftMediaPath(image) {
-  return draftMediaPrefix + path.posix.basename(image, ".webp") + ".enc";
+  return draftMediaPrefix + path.posix.parse(image).name + ".enc";
 }
 export function hasStoredDraftMedia(snapshot, image) {
-  if (!adminImagePattern.test(image)) return false;
+  if (!draftAssetPattern.test(image)) return false;
   const asset = snapshot.state.assets?.[image];
   return Boolean(asset?.data || (asset?.stored && snapshot.blobs[draftMediaPath(image)]));
 }
@@ -214,7 +215,7 @@ export class GitHubStore {
     try {
       return decryptBytes(bytes, this.key, file);
     } catch {
-      throw new AdminError("작업본 이미지를 복호화할 수 없습니다.", 503);
+      throw new AdminError("작업본 파일을 복호화할 수 없습니다.", 503);
     }
   }
   async readRevision() {
@@ -257,7 +258,7 @@ export class GitHubStore {
     const media = {};
     const retained = new Set();
     const assets = Object.fromEntries(Object.entries(state.assets ?? {}).map(([image, asset]) => {
-      if (!adminImagePattern.test(image) || (!asset.data && !asset.stored)) return [image, asset];
+      if (!draftAssetPattern.test(image) || (!asset.data && !asset.stored)) return [image, asset];
       const file = draftMediaPath(image);
       retained.add(file);
       if (!asset.data) return [image, asset];

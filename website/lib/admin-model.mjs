@@ -66,6 +66,22 @@ const sponsorSchema = z.object({
   height: z.number().int().positive().max(20000),
   suggested_surface: z.enum(["light", "dark"]),
 });
+export const brandLogosSchema = z.array(z.object({
+  id,
+  name: short,
+  file: z.string()
+    .regex(/^\/assets\/(?:brand|admin)\/[a-zA-Z0-9_-]+\.ai$/),
+  filename: z.string().trim().max(200)
+    .regex(/^[^<>:"/\\|?*\p{Cc}]+\.ai$/iu),
+  preview: image.optional(),
+  surface: z.enum(["light", "dark"]),
+})).refine((logos) => new Set(logos.map((logo) => logo.id)).size === logos.length);
+
+/** @param {{file: string, preview?: string}[] | undefined} logos */
+export function brandLogoFiles(logos) {
+  return (logos ?? []).flatMap(({ file, preview }) => preview ? [file, preview] : [file]);
+}
+
 export const siteInfoSchema = z.object({
   president: z.object({ name: short, url: z.string().trim().pipe(z.literal("").or(siteURL)) }),
   email: z.string().trim().max(254).pipe(z.email()),
@@ -80,6 +96,7 @@ export const siteInfoSchema = z.object({
       return !address.username && !address.password;
     }),
   homeStats: z.array(z.object({ label: short, value: short })).optional(),
+  logos: brandLogosSchema.optional(),
 });
 const date = z
   .string()
@@ -401,6 +418,7 @@ export function readSiteInfo(source, draft = {}) {
     ),
     applicationURL: content.application.url,
     homeStats: (source.settings.home_stats ?? []).map(({ label, value }) => ({ label, value })),
+    logos: brandLogosSchema.parse(source.settings.brand_logos ?? []),
     ...draft,
   };
 }
@@ -419,6 +437,8 @@ export function saveSiteInfo(state, source, input) {
       throw new AdminError("지원하기 링크를 확인하세요. https://로 시작하는 주소를 입력해야 합니다.");
     if (parsed.error.issues.some(({ path }) => path[0] === "homeStats"))
       throw new AdminError("홈 통계 카드의 제목과 표시값을 입력하세요.");
+    if (parsed.error.issues.some(({ path }) => path[0] === "logos"))
+      throw new AdminError("다운로드할 로고의 이름, AI 파일과 미리보기 설정을 확인하세요.");
     throw new AdminError("회장 이름과 링크, 문의 이메일, 후원사 이름·웹 주소·로고를 확인하세요.");
   }
   const published = readSiteInfo(source);
@@ -426,7 +446,8 @@ export function saveSiteInfo(state, source, input) {
   const homeStats = parsed.data.homeStats ?? state.siteInfo?.draft.homeStats ?? published.homeStats;
   if (homeStats.length !== published.homeStats.length)
     throw new AdminError("홈 통계 카드 개수를 확인하세요.");
-  const draft = { ...parsed.data, homeStats };
+  const logos = parsed.data.logos ?? state.siteInfo?.draft.logos ?? published.logos;
+  const draft = { ...parsed.data, homeStats, logos };
   const baseline = digest(published);
   if (digest(draft) === baseline) delete state.siteInfo;
   else {
@@ -543,7 +564,10 @@ export function planWorkspace(workspace, source, mediaExists = () => true) {
       holdMissingMedia(key, title, state[draft].map(({ image }) => image));
   const siteInfoConflict = siteInfoHasConflict(state, source);
   if (state.siteInfo && !siteInfoConflict)
-    holdMissingMedia("site-info", "사이트 정보", state.siteInfo.draft.sponsors.map(({ web_image }) => web_image));
+    holdMissingMedia("site-info", "사이트 정보", [
+      ...state.siteInfo.draft.sponsors.map(({ web_image }) => web_image),
+      ...brandLogoFiles(state.siteInfo.draft.logos),
+    ]);
   const publishable = state.items.filter((item) => isChanged(item) && !conflicts.has(itemKey(item))).length +
     photoGroups.filter(({ draft, key }) => state[draft] && !conflicts.has(key)).length +
     Number(Boolean(state.projectGenres?.length) && !conflicts.has("project-genres")) +
@@ -568,7 +592,10 @@ export function discardWorkspaceConflict(plan, key) {
     return [];
   }
   if (key === "site-info") {
-    const images = state.siteInfo.draft.sponsors.map(({ web_image }) => web_image);
+    const images = [
+      ...state.siteInfo.draft.sponsors.map(({ web_image }) => web_image),
+      ...brandLogoFiles(state.siteInfo.draft.logos),
+    ];
     delete state.siteInfo;
     return images;
   }
@@ -663,6 +690,9 @@ export function publishedContent(workspace, source, plan = planWorkspace(workspa
     settings: {
       ...source.settings,
       featured_projects: featured,
+      ...(siteInfo && (source.settings.brand_logos !== undefined || siteInfo.logos.length > 0) && {
+        brand_logos: siteInfo.logos,
+      }),
       ...(siteInfo?.homeStats.length && {
         home_stats: siteInfo.homeStats.map((stat, index) => ({
           ...source.settings.home_stats?.[index],
@@ -703,8 +733,8 @@ export function markPublished(state, data, conflicts = new Map()) {
   result.lastPublishedAt = new Date().toISOString();
   return result;
 }
-export function newAssetPath() {
-  return `/assets/admin/${randomUUID()}.webp`;
+export function newAssetPath(extension = "webp") {
+  return `/assets/admin/${randomUUID()}.${extension}`;
 }
 
 const uploadRetention = 24 * 60 * 60 * 1000;
@@ -722,6 +752,8 @@ export function pruneWorkspaceImages(state, source, { keep = [], only = null, se
       [...(state[draft] ?? []), ...(source.settings[setting] ?? [])].map(({ image }) => image)),
     ...(state.siteInfo?.draft.sponsors ?? []).map(({ web_image }) => web_image),
     ...source.sponsors.sponsors.map(({ web_image }) => web_image),
+    ...brandLogoFiles(state.siteInfo?.draft.logos),
+    ...brandLogoFiles(source.settings.brand_logos),
   ];
   for (const image of images) if (image) referenced.add(normalize(image));
   let removed = 0;

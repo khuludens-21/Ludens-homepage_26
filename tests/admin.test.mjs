@@ -229,6 +229,38 @@ test("site info drafts saved before statistics were editable preserve the latest
   assert.equal(countPendingChanges(markPublished(state, published)), 0);
 });
 
+test("logo additions require both files and removing the last logo publishes an empty list", () => {
+  const state = seedWorkspace(source);
+  const original = readSiteInfo(source);
+  const logo = {
+    id: "new-logo",
+    name: "새 로고",
+    file: "/assets/admin/aaaaaaaa.ai",
+    filename: "새 로고.ai",
+    preview: "/assets/admin/bbbbbbbb.webp",
+    surface: "dark",
+  };
+  saveSiteInfo(state, source, { ...original, logos: [...original.logos, logo] });
+  saveSiteInfo(state, source, { ...original, logos: undefined });
+  state.assets = {
+    [logo.file]: { data: "original" },
+    [logo.preview]: { data: "preview" },
+  };
+  assert.equal(pruneWorkspaceImages(state, source), 0);
+
+  const incomplete = planWorkspace(state, source, (file) => file !== logo.file);
+  assert.equal(incomplete.publishable, 0);
+  assert.deepEqual(incomplete.conflicts.get("site-info").missingMedia, [logo.file]);
+  assert.deepEqual(publishedContent(state, source, incomplete).settings.brand_logos, original.logos);
+
+  const published = publishedContent(state, source);
+  assert.deepEqual(published.settings.brand_logos, [...original.logos, logo]);
+  const next = markPublished(state, published);
+  assert.equal(next.siteInfo, undefined);
+  saveSiteInfo(next, published, { ...readSiteInfo(published), logos: [] });
+  assert.deepEqual(publishedContent(next, published).settings.brand_logos, []);
+});
+
 test("a site info payload from an older editor tab preserves current statistics", () => {
   const state = seedWorkspace(source);
   const published = readSiteInfo(source);
@@ -1031,15 +1063,15 @@ test("encrypted draft files are confidential and reject tampering or wrong keys"
   raw[40] ^= 1;
   assert.throws(() => unseal(raw.toString("base64"), key));
 });
-test("legacy photos move into separate encrypted blobs and are removed when published or discarded", async () => {
+test("legacy photos and AI downloads use encrypted draft blobs until published or discarded", async () => {
   const key = "a".repeat(48);
   const store = new GitHubStore({
     repository: "example/site", branch: "main", token: "fixture", key,
   });
   const state = seedWorkspace(source);
-  const photos = Array.from({ length: 9 }, (_, index) => {
+  const uploads = Array.from({ length: 9 }, (_, index) => {
     const id = `0000000${index}-0000-4000-8000-000000000000`;
-    const image = `/assets/admin/${id}.webp`;
+    const image = `/assets/admin/${id}.${index === 0 ? "ai" : "webp"}`;
     const bytes = Buffer.alloc(899_999, index + 1);
     state.assets[image] = { data: bytes.toString("base64"), width: 100, height: 100 };
     return { image, bytes, file: `.ludens-admin/media/${id}.enc` };
@@ -1062,7 +1094,7 @@ test("legacy photos move into separate encrypted blobs and are removed when publ
     return { sha: method };
   };
   const original = { revision: "original", tree: "old-tree", blobs: {}, state };
-  assert.deepEqual(await store.readDraftMedia(original, photos[0].image), photos[0].bytes);
+  assert.deepEqual(await store.readDraftMedia(original, uploads[0].image), uploads[0].bytes);
   await store.write(original, state);
   const blobs = Object.fromEntries(tree.map(({ path, sha }) => [path, sha]));
   assert.equal(tree.length, 10);
@@ -1070,13 +1102,13 @@ test("legacy photos move into separate encrypted blobs and are removed when publ
   assert.ok(workspaceBytes.length < 1024 * 1024);
   const savedState = unseal(workspaceBytes.toString("utf8"), key);
   const saved = { ...original, blobs, state: savedState };
-  for (const { image, bytes, file } of photos) {
+  for (const { image, bytes, file } of uploads) {
     assert.equal(savedState.assets[image].data, undefined);
     assert.deepEqual(await store.readDraftMedia(saved, image), bytes);
     assert.notDeepEqual(contents.get(blobs[file]), bytes);
   }
 
-  const [published, discarded, retained] = photos;
+  const [published, discarded, retained] = uploads;
   delete savedState.assets[published.image].stored;
   delete savedState.assets[discarded.image];
   const publicFile = "public" + published.image;

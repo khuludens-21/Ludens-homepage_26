@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { adminImageURL } from "@/lib/admin/media-url";
 import type { SiteInfo, Sponsor } from "@/lib/admin/types";
 import type { AdminImageUpload } from "./editor-types";
+import { BrandLogosEditor } from "./brand-logos-editor";
 
 export function SiteInfoEditor({
   value,
@@ -14,6 +15,7 @@ export function SiteInfoEditor({
   onChange,
   onSave,
   onUpload,
+  onUploadLogo,
 }: {
   value: SiteInfo;
   busy: boolean;
@@ -23,6 +25,7 @@ export function SiteInfoEditor({
   onChange: (value: SiteInfo) => void;
   onSave: (event: FormEvent<HTMLFormElement>) => void;
   onUpload: AdminImageUpload;
+  onUploadLogo: AdminImageUpload;
 }) {
   const readOnly = busy || Boolean(published);
   function updateHomeStat(index: number, patch: Partial<SiteInfo["homeStats"][number]>) {
@@ -94,6 +97,9 @@ export function SiteInfoEditor({
                     </li>
                   ))}
                 </ul>
+              )}
+              {published.logos.length > 0 && (
+                <p>다운로드 로고 {published.logos.map(({ name }) => name).join(", ")}</p>
               )}
             </details>
             <button type="button" className="admin-button admin-secondary" disabled={busy} onClick={onReset}>
@@ -271,6 +277,13 @@ export function SiteInfoEditor({
             ))}
           </div>
         </fieldset>
+        <BrandLogosEditor
+          logos={value.logos}
+          disabled={readOnly}
+          onChange={(logos) => onChange({ ...value, logos })}
+          onUpload={onUpload}
+          onUploadLogo={onUploadLogo}
+        />
       </div>
     </form>
   );

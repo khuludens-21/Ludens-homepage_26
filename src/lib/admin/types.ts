@@ -61,12 +61,21 @@ export type Sponsor = {
   height: number;
   suggested_surface: "light" | "dark";
 };
+export type BrandLogo = {
+  id: string;
+  name: string;
+  file: string;
+  filename: string;
+  preview?: string;
+  surface: "light" | "dark";
+};
 export type SiteInfo = {
   president: { name: string; url: string };
   email: string;
   sponsors: Sponsor[];
   applicationURL: string;
   homeStats: { label: string; value: string }[];
+  logos: BrandLogo[];
 };
 export type WorkspaceConflict = { key: string; title: string; missingMedia?: string[] };
 export type Workspace = {

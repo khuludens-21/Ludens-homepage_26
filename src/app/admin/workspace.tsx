@@ -288,17 +288,23 @@ export default function AdminWorkspace({
       setUnsaved(false);
     }
   }
-  const upload: AdminImageUpload = async (file, onUploaded, replaces) => {
+  async function upload(
+    file: File,
+    onUploaded: Parameters<AdminImageUpload>[1],
+    replaces?: string,
+    format?: "ai",
+  ) {
     if (!workspace || busy) return;
+    const fileLabel = format === "ai" ? "AI 파일" : "이미지";
     setBusy(true);
     setError("");
     try {
       if (file.size > 3 * 1024 * 1024)
-        throw new Error("이미지는 3MB 이하로 올려주세요.");
+        throw new Error(`${fileLabel} 크기는 3MB 이하여야 합니다.`);
       const data = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error("이미지를 읽지 못했습니다."));
+        reader.onerror = () => reject(new Error(`${fileLabel}을 읽지 못했습니다.`));
         reader.readAsDataURL(file);
       });
       const images = editor ? [
@@ -307,12 +313,16 @@ export default function AdminWorkspace({
         ...descriptionImages(editor.draft.detail?.descriptionBlocks),
       ]
         : heroEditor ? heroEditor.map(({ image }) => image)
-        : siteInfoEditor?.sponsors.map(({ web_image }) => web_image) ?? [];
+        : [
+          ...(siteInfoEditor?.sponsors ?? []).map(({ web_image }) => web_image),
+          ...(siteInfoEditor?.logos ?? []).flatMap(({ file, preview }) => preview ? [file, preview] : [file]),
+        ];
       const replaceIndex = replaces ? images.indexOf(replaces) : -1;
       const keepImages = new Set(images.filter((image, index) => image && index !== replaceIndex));
       const result = await api("/api/admin/upload", {
         revision: workspace.revision,
         data,
+        format,
         keepImages: [...keepImages],
         uploadSession: editorUploadSession(),
       });
@@ -321,13 +331,13 @@ export default function AdminWorkspace({
         if (!keepImages.has(image)) pendingUploads.current.delete(image);
       pendingUploads.current.add(result.image);
       onUploaded(result);
-      setMessage("이미지를 준비했습니다. 작업본 저장을 눌러 적용하세요.");
+      setMessage("업로드를 완료했습니다. 작업본 저장을 눌러 적용하세요.");
     } catch (e) {
       setError((e as Error).message);
     } finally {
       setBusy(false);
     }
-  };
+  }
   function updateHero(index: number, patch: Partial<HeroImage>) {
     setHeroEditor(
       (current) =>
@@ -610,6 +620,7 @@ export default function AdminWorkspace({
               }}
               onSave={saveSiteInfo}
               onUpload={upload}
+              onUploadLogo={(file, onUploaded) => upload(file, onUploaded, undefined, "ai")}
             />
           ) : genreEditor ? (
             <form className="admin-editor" onSubmit={saveGenreNames}>

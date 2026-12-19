@@ -11,6 +11,7 @@ import type { Entry } from "./types";
 import {
   AdminError,
   MAX_HERO_IMAGES,
+  brandLogoFiles,
   countPendingChanges,
   draftImagePaths,
   discardWorkspaceConflict,
@@ -35,6 +36,7 @@ import {
   GitHubStore,
   WorkspaceWriteConflict,
   contentFiles,
+  draftAssetPattern,
   hasStoredDraftMedia,
 } from "../../../website/lib/admin-storage.mjs";
 import {
@@ -49,8 +51,8 @@ const assetURL = (image: string) => "/" + image.replace(/^\//, "");
 function temporaryImagePaths(value: unknown): string[] {
   if (value === undefined) return [];
   if (!Array.isArray(value) || value.some((image) => typeof image !== "string"))
-    throw new AdminError("이미지 목록을 확인하세요.");
-  return value.map(assetURL).filter((image) => /^\/assets\/admin\/[a-f0-9-]+\.webp$/.test(image));
+    throw new AdminError("업로드 파일 목록을 확인하세요.");
+  return value.map(assetURL).filter((image) => draftAssetPattern.test(image));
 }
 function uploadSessionId(value: unknown): string | undefined {
   if (value === undefined) return undefined;
@@ -244,6 +246,9 @@ async function mutateSnapshot(
     saveSiteInfo(state, snapshot.source, body.siteInfo);
     for (const sponsor of state.siteInfo?.draft.sponsors ?? [])
       checkImage(sponsor.web_image, "후원사 로고를 다시 업로드하세요.");
+    for (const file of brandLogoFiles(state.siteInfo?.draft.logos)) {
+      if (!mediaExists(file)) throw new AdminError("다운로드 로고의 AI 파일 또는 미리보기를 다시 업로드하세요.");
+    }
   } else if (body.action === "discard-site-info") {
     delete state.siteInfo;
   } else if (body.action === "discard-conflict") {
@@ -271,13 +276,14 @@ async function mutateSnapshot(
     const publicImages = new Set<string>([
       ...responsiveImages,
       ...data.sponsors.sponsors.map((sponsor: { web_image: string }) => assetURL(sponsor.web_image)),
+      ...brandLogoFiles(data.settings.brand_logos).map(assetURL),
     ]);
     const pendingImages = [...publicImages].filter((image) => hasStoredDraftMedia(snapshot, image));
     const batchSize = 4;
     for (let index = 0; index < pendingImages.length; index += batchSize) {
       const preparedImages = await Promise.all(pendingImages.slice(index, index + batchSize).map(async (image) => {
         const pending = await store.readDraftMedia(snapshot, image);
-        if (!pending) throw new AdminError("공개할 이미지를 읽을 수 없습니다.", 503);
+        if (!pending) throw new AdminError("공개할 파일을 읽을 수 없습니다.", 503);
         const prepared = responsiveImages.has(image) ? await prepareAdminVariants(pending, image) : null;
         return { image, pending, prepared };
       }));
@@ -359,16 +365,29 @@ export async function upload(request: Request) {
     store = storeFor(context);
   const body = await readJSON(request, 4300000);
   const session = uploadSessionId(body.uploadSession);
+  const illustrator = body.format === "ai";
+  const prefix = illustrator
+    ? /^data:[\w/+.:-]*;base64,/
+    : /^data:image\/(?:png|jpeg|webp);base64,/;
   if (
     typeof body.data !== "string" ||
-    !/^data:image\/(?:png|jpeg|webp);base64,/.test(body.data)
+    !prefix.test(body.data)
   )
-    throw new AdminError("JPG, PNG, WebP 이미지로 올려주세요.");
+    throw new AdminError(illustrator ? "AI 원본 파일로 올려주세요." : "JPG, PNG, WebP 이미지로 올려주세요.");
   const keep = temporaryImagePaths(body.keepImages);
-  const image = newAssetPath();
-  let result: Awaited<ReturnType<typeof prepareAdminImage>> | undefined;
+  const image = newAssetPath(illustrator ? "ai" : "webp");
+  const bytes = Buffer.from(body.data.slice(body.data.indexOf(",") + 1), "base64");
+  if (illustrator) {
+    if (bytes.length > 3 * 1024 * 1024)
+      throw new AdminError("AI 파일은 3MB 이하로 올려주세요.");
+    if (!/^(?:%PDF-|%!PS-Adobe-)/.test(bytes.toString("ascii", 0, 12)))
+      throw new AdminError("Illustrator에서 저장한 AI 원본 파일로 올려주세요.");
+  }
+  let result: { data: Buffer; info: { width: number; height: number } } | undefined;
   return withWorkspaceSnapshot(store, body.revision, async (snapshot) => {
-    result ??= await prepareAdminImage(Buffer.from(body.data.split(",")[1], "base64"));
+    result ??= illustrator
+      ? { data: bytes, info: { width: 0, height: 0 } }
+      : await prepareAdminImage(bytes);
     // Reclaim replaced files and expired uploads within the new write.
     pruneWorkspaceImages(snapshot.state, snapshot.source, { keep, session });
     const { width, height } = result.info;

@@ -21,6 +21,13 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [{ key: "X-Content-Type-Options", value: "nosniff" }],
       },
+      {
+        source: "/assets/:folder(admin|brand)/:file([a-zA-Z0-9_-]+)\\.ai",
+        headers: [
+          { key: "Content-Type", value: "application/octet-stream" },
+          { key: "Content-Disposition", value: "attachment" },
+        ],
+      },
       { source: "/admin/:path*", headers: adminHeaders },
       { source: "/api/admin/:path*", headers: adminHeaders },
     ];

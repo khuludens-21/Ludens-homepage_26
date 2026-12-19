@@ -13,6 +13,7 @@ const routes = {
   '/project': '/__mobile-project.html',
   '/sponsor': '/__mobile-sponsor.html',
   '/join': '/__mobile-join.html',
+  '/logos': '/__mobile-logos.html',
 };
 
 // Resolve width breakpoints against the 390px preview, retaining motion preferences.
@@ -43,7 +44,7 @@ function mobileLinks(html) {
   });
 }
 
-for (const name of ['home', 'activity', 'project', 'sponsor', 'join']) {
+for (const name of ['home', 'activity', 'project', 'sponsor', 'join', 'logos']) {
   const page = pages[name];
   const filename = name === 'home' ? '__mobile-preview.html' : `__mobile-${name}.html`;
   const html = `<!doctype html><html lang="ko" class="mobile-preview"><head>

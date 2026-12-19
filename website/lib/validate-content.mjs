@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { parseProjectGenres, projectGenreLabels } from './project-genres.mjs';
-import { descriptionBlocksSchema, siteInfoSchema } from './admin-model.mjs';
+import { brandLogosSchema, descriptionBlocksSchema, siteInfoSchema } from './admin-model.mjs';
 import { homeActivityImages } from './home-activity-images.mjs';
 
 /** @param {any} data @param {{root?: string, fileExists?: typeof existsSync}} [options] */
@@ -90,6 +90,12 @@ export function validateContent(data, {root = process.cwd(), fileExists = exists
   }
   url(data.settings.site_url, 'site_url');
   requireValue(siteInfoSchema.shape.homeStats.safeParse(data.settings.home_stats ?? []).success, 'home_stats: 통계 카드의 제목과 표시값을 확인하세요');
+  const logos = brandLogosSchema.safeParse(data.settings.brand_logos ?? []);
+  requireValue(logos.success, 'brand_logos: 로고 이름과 다운로드 파일을 확인하세요');
+  for (const logo of logos.data ?? []) {
+    media(logo.file, `brand_logos/${logo.id}`);
+    if (logo.preview) media(logo.preview, `brand_logos/${logo.id}/preview`);
+  }
   for (const id of data.settings.featured_projects) requireValue(ids.has(id), `featured_projects: 알 수 없는 ID ${id}`);
   for (const [field, minimum] of [['hero_images', 2], ['join_images', 1]]) {
     const photos = data.settings[field];
