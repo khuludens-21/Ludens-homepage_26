@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { HomePhotosEditor } from "./home-photos-editor";
 import { RecordEditor } from "./record-editor";
 import type { AdminImageUpload, RecordEditorState } from "./editor-types";
-import { SiteInfoEditor } from "./site-info-editor";
+import { SiteInfoEditor, siteInfoSections, type SiteInfoSection } from "./site-info-editor";
 import { descriptionImages } from "../../../public/detail-content.mjs";
 import { adminImageURL } from "@/lib/admin/media-url";
 import type {
@@ -90,6 +90,7 @@ export default function AdminWorkspace({
     [photoArea, setPhotoArea] = useState<"hero" | "join">("hero"),
     [genreEditor, setGenreEditor] = useState<Record<string, string> | null>(null),
     [siteInfoEditor, setSiteInfoEditor] = useState<SiteInfo | null>(null),
+    [siteInfoSection, setSiteInfoSection] = useState<SiteInfoSection>("general"),
     [unsaved, setUnsaved] = useState(false),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(""),
@@ -166,13 +167,25 @@ export default function AdminWorkspace({
     setEditor((current) => (current ? { ...current, draft: value } : current));
     setUnsaved(true);
   }
-  function openSiteInfo() {
+  function openSiteInfo(section: SiteInfoSection = "general") {
     if (!workspace) return;
     setSiteInfoEditor(structuredClone(workspace.siteInfo));
+    setSiteInfoSection(section);
     setTrash(false);
     setEditor(null);
     setHeroEditor(null);
     setGenreEditor(null);
+    setError("");
+    setMessage("");
+  }
+  function switchSiteInfoSection(section: SiteInfoSection) {
+    if (busy) return;
+    if (!siteInfoEditor) {
+      navigate(() => openSiteInfo(section));
+      return;
+    }
+    if (siteInfoSection === section) return;
+    setSiteInfoSection(section);
     setError("");
     setMessage("");
   }
@@ -187,18 +200,28 @@ export default function AdminWorkspace({
     setError("");
     setMessage("");
   }
-  function openHeldDraft(key: string) {
-    if (key === "hero-images" || key === "join-images")
-      return openHomePhotos(key === "hero-images" ? "hero" : "join");
-    if (key === "site-info") return openSiteInfo();
-    const item = workspace?.items.find((item) => !item.deleted && `${item.kind}:${item.id}` === key);
-    if (!item) return;
-    setKind(item.kind);
-    setTrash(false);
-    setHeroEditor(null);
-    setGenreEditor(null);
-    setSiteInfoEditor(null);
-    open(item);
+  function openHeldDraft({ key, missingMedia }: WorkspaceConflict) {
+    if (key === "site-info") {
+      if (!missingMedia?.length) return switchSiteInfoSection("general");
+      const hasMissingSponsorLogo = workspace?.siteInfo.sponsors.some(
+        (sponsor) => missingMedia.includes(sponsor.web_image),
+      );
+      return switchSiteInfoSection(hasMissingSponsorLogo ? "sponsors" : "logos");
+    }
+    navigate(() => {
+      if (key === "hero-images" || key === "join-images") {
+        openHomePhotos(key === "hero-images" ? "hero" : "join");
+        return;
+      }
+      const item = workspace?.items.find((item) => !item.deleted && `${item.kind}:${item.id}` === key);
+      if (!item) return;
+      setKind(item.kind);
+      setTrash(false);
+      setHeroEditor(null);
+      setGenreEditor(null);
+      setSiteInfoEditor(null);
+      open(item);
+    });
   }
   function confirmPublication() {
     navigate(() => {
@@ -363,10 +386,13 @@ export default function AdminWorkspace({
     e.preventDefault();
     if (!siteInfoEditor || !unsaved || busy || workspace?.publishedSiteInfo) return;
     if (siteInfoEditor.sponsors.some((sponsor) => !sponsor.web_image)) {
+      setSiteInfoSection("sponsors");
       setError("모든 후원사의 로고를 추가하세요.");
       return;
     }
-    if (await mutation("save-site-info", { siteInfo: siteInfoEditor })) {
+    const saved = await mutation("save-site-info", { siteInfo: siteInfoEditor });
+    if (saved) {
+      setSiteInfoEditor(structuredClone(saved.siteInfo));
       pendingUploads.current.clear();
       setUnsaved(false);
     }
@@ -460,13 +486,21 @@ export default function AdminWorkspace({
           >
             <span aria-hidden="true">▧</span>홈 화면 사진
           </button>
-          <button
-            className={siteInfoEditor ? "is-active" : ""}
-            disabled={!workspace}
-            onClick={() => navigate(openSiteInfo)}
-          >
-            <span aria-hidden="true">ⓘ</span>사이트 정보
-          </button>
+          {(Object.keys(siteInfoSections) as SiteInfoSection[]).map((section) => {
+            const active = siteInfoEditor !== null && siteInfoSection === section;
+            const { label, icon } = siteInfoSections[section];
+            return (
+              <button
+                key={section}
+                className={active ? "is-active" : ""}
+                aria-current={active ? "page" : undefined}
+                disabled={!workspace || busy}
+                onClick={() => switchSiteInfoSection(section)}
+              >
+                <span aria-hidden="true">{icon}</span>{label}
+              </button>
+            );
+          })}
           <button
             className={trash ? "is-active" : ""}
             onClick={() =>
@@ -487,7 +521,7 @@ export default function AdminWorkspace({
             <div>
               <h1>
                 {siteInfoEditor
-                  ? "사이트 정보"
+                  ? siteInfoSections[siteInfoSection].label
                   : genreEditor
                   ? "프로젝트 장르 편집"
                   : heroEditor
@@ -586,7 +620,7 @@ export default function AdminWorkspace({
                         <button
                           className="admin-button admin-secondary"
                           disabled={busy}
-                          onClick={() => navigate(() => openHeldDraft(conflict.key))}
+                          onClick={() => openHeldDraft(conflict)}
                         >
                           <span className="sr-only">{conflict.title} </span>작업본 열기
                         </button>
@@ -609,6 +643,7 @@ export default function AdminWorkspace({
           )}
           {siteInfoEditor ? (
             <SiteInfoEditor
+              section={siteInfoSection}
               value={siteInfoEditor}
               busy={busy}
               unsaved={unsaved}
@@ -850,7 +885,7 @@ export default function AdminWorkspace({
             : confirm === "trash"
               ? "휴지통으로 옮길까요?"
               : confirm === "reset-site-info"
-                ? "사이트 정보 작업본을 되돌릴까요?"
+                ? "사이트 설정 작업본을 되돌릴까요?"
                 : confirm === "reset-conflict"
                   ? "선택한 작업본을 되돌릴까요?"
                 : "저장하지 않고 이동할까요?"}
@@ -863,7 +898,7 @@ export default function AdminWorkspace({
             : confirm === "trash"
               ? "휴지통에서 복원할 수 있습니다. 공개된 항목은 ‘공개 반영’ 후 사이트에서 내려갑니다."
               : confirm === "reset-site-info"
-                ? "저장된 사이트 정보 작업본을 지우고 최신 공개본을 불러옵니다."
+                ? "사이트 정보, 후원, 로고의 저장된 변경을 되돌리고 최신 공개본을 불러옵니다."
                 : confirm === "reset-conflict"
                   ? `‘${conflictToReset?.title}’ 작업본을 지우고 최신 공개본을 불러옵니다. 이 항목의 저장 전 수정도 함께 사라집니다.`
                 : "아직 저장하지 않은 수정 내용은 사라집니다."}
@@ -887,7 +922,7 @@ export default function AdminWorkspace({
             )}
             {workspace?.siteInfoPending && !publishedSiteInfo && !conflictKeys.has("site-info") && (
               <li>
-                <span>수정</span>사이트 정보
+                <span>수정</span>사이트 설정 (사이트 정보·후원·로고)
               </li>
             )}
             {pending.map((item) => (

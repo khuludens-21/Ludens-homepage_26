@@ -120,6 +120,7 @@
   flex-direction: column;
   align-self: start;
   height: calc(100dvh - 80px);
+  overflow-y: auto;
   position: sticky;
   top: 80px;
 }
@@ -563,6 +564,16 @@
 }
 .admin-site-info {
   padding: clamp(16px, 3vw, 30px);
+}
+.admin-brand-color-controls {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 8px;
+  max-width: 220px;
+}
+.admin-shell .admin-field .admin-brand-color-controls input[type="color"] {
+  padding: 4px;
+  cursor: pointer;
 }
 .admin-site-conflict details {
   margin: 10px 0 14px;

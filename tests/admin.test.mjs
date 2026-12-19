@@ -261,6 +261,39 @@ test("logo additions require both files and removing the last logo publishes an 
   assert.deepEqual(publishedContent(next, published).settings.brand_logos, []);
 });
 
+test("brand colors publish normalized HEX codes and preserve legacy site info drafts", () => {
+  const legacy = structuredClone(source);
+  delete legacy.settings.brand_colors;
+  const state = seedWorkspace(legacy);
+  const { brandColors, ...oldEditor } = readSiteInfo(legacy);
+  assert.deepEqual(brandColors, ["#79c3a0", "#dbe46e"]);
+  state.siteInfo = {
+    baseline: digest(oldEditor),
+    draft: { ...oldEditor, email: "legacy@example.com" },
+  };
+  assert.equal(siteInfoHasConflict(state, legacy), false);
+  assert.equal(publishedContent(state, legacy).settings.brand_colors, undefined);
+
+  for (const invalid of [["#abc", "#ffffff"], ["red", "#ffffff"], ["#ffffff"]]) {
+    assert.throws(
+      () => saveSiteInfo(state, legacy, { ...state.siteInfo.draft, brandColors: invalid }),
+      /HEX/,
+    );
+  }
+  saveSiteInfo(state, legacy, { ...state.siteInfo.draft, brandColors: ["#ABCDEF", "#123456"] });
+  saveSiteInfo(state, legacy, { ...oldEditor, email: "legacy@example.com" });
+  assert.equal(legacy.settings.brand_colors, undefined);
+  const published = publishedContent(state, legacy);
+  assert.deepEqual(published.settings.brand_colors, ["#abcdef", "#123456"]);
+  assert.deepEqual(published.settings.brand_logos, legacy.settings.brand_logos);
+  assert.equal(published.sponsors.inquiry.contact.email, "legacy@example.com");
+  assert.equal(markPublished(state, published).siteInfo, undefined);
+  assert.throws(
+    () => validateContent({ ...published, settings: { ...published.settings, brand_colors: ["red"] } }),
+    /brand_colors/,
+  );
+});
+
 test("a site info payload from an older editor tab preserves current statistics", () => {
   const state = seedWorkspace(source);
   const published = readSiteInfo(source);

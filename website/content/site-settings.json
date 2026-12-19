@@ -20,6 +20,7 @@
     { "label": "진행한 프로젝트", "value": "20개↑" },
     { "label": "누적 부원 수", "value": "350명+" }
   ],
+  "brand_colors": ["#79c3a0", "#dbe46e"],
   "brand_logos": [
     {
       "id": "controller-mono",

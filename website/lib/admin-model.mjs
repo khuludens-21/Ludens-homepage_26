@@ -77,6 +77,11 @@ export const brandLogosSchema = z.array(z.object({
   surface: z.enum(["light", "dark"]),
 })).refine((logos) => new Set(logos.map((logo) => logo.id)).size === logos.length);
 
+/** @type {[string, string]} */
+export const defaultBrandColors = ["#79c3a0", "#dbe46e"];
+const brandColorSchema = z.string().length(7).regex(/^#[0-9a-f]{6}$/i).toLowerCase();
+export const brandColorsSchema = z.tuple([brandColorSchema, brandColorSchema]);
+
 /** @param {{file: string, preview?: string}[] | undefined} logos */
 export function brandLogoFiles(logos) {
   return (logos ?? []).flatMap(({ file, preview }) => preview ? [file, preview] : [file]);
@@ -97,6 +102,7 @@ export const siteInfoSchema = z.object({
     }),
   homeStats: z.array(z.object({ label: short, value: short })).optional(),
   logos: brandLogosSchema.optional(),
+  brandColors: brandColorsSchema.optional(),
 });
 const date = z
   .string()
@@ -419,6 +425,7 @@ export function readSiteInfo(source, draft = {}) {
     applicationURL: content.application.url,
     homeStats: (source.settings.home_stats ?? []).map(({ label, value }) => ({ label, value })),
     logos: brandLogosSchema.parse(source.settings.brand_logos ?? []),
+    brandColors: brandColorsSchema.parse(source.settings.brand_colors ?? defaultBrandColors),
     ...draft,
   };
 }
@@ -439,6 +446,8 @@ export function saveSiteInfo(state, source, input) {
       throw new AdminError("홈 통계 카드의 제목과 표시값을 입력하세요.");
     if (parsed.error.issues.some(({ path }) => path[0] === "logos"))
       throw new AdminError("다운로드할 로고의 이름, AI 파일과 미리보기 설정을 확인하세요.");
+    if (parsed.error.issues.some(({ path }) => path[0] === "brandColors"))
+      throw new AdminError("루덴스 컬러는 #으로 시작하는 6자리 HEX 코드로 입력하세요.");
     throw new AdminError("회장 이름과 링크, 문의 이메일, 후원사 이름·웹 주소·로고를 확인하세요.");
   }
   const published = readSiteInfo(source);
@@ -447,7 +456,8 @@ export function saveSiteInfo(state, source, input) {
   if (homeStats.length !== published.homeStats.length)
     throw new AdminError("홈 통계 카드 개수를 확인하세요.");
   const logos = parsed.data.logos ?? state.siteInfo?.draft.logos ?? published.logos;
-  const draft = { ...parsed.data, homeStats, logos };
+  const brandColors = parsed.data.brandColors ?? state.siteInfo?.draft.brandColors ?? published.brandColors;
+  const draft = { ...published, ...parsed.data, homeStats, logos, brandColors };
   const baseline = digest(published);
   if (digest(draft) === baseline) delete state.siteInfo;
   else {
@@ -692,6 +702,10 @@ export function publishedContent(workspace, source, plan = planWorkspace(workspa
       featured_projects: featured,
       ...(siteInfo && (source.settings.brand_logos !== undefined || siteInfo.logos.length > 0) && {
         brand_logos: siteInfo.logos,
+      }),
+      ...(siteInfo && (source.settings.brand_colors !== undefined ||
+        !isDeepStrictEqual(siteInfo.brandColors, defaultBrandColors)) && {
+        brand_colors: siteInfo.brandColors,
       }),
       ...(siteInfo?.homeStats.length && {
         home_stats: siteInfo.homeStats.map((stat, index) => ({
