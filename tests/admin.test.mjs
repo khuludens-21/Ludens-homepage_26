@@ -274,20 +274,27 @@ test("brand colors publish normalized HEX codes and preserve legacy site info dr
   assert.equal(siteInfoHasConflict(state, legacy), false);
   assert.equal(publishedContent(state, legacy).settings.brand_colors, undefined);
 
-  for (const invalid of [["#abc", "#ffffff"], ["red", "#ffffff"], ["#ffffff"]]) {
+  for (const invalid of [["#abc", "#ffffff"], ["red", "#ffffff"], "#ffffff"]) {
     assert.throws(
       () => saveSiteInfo(state, legacy, { ...state.siteInfo.draft, brandColors: invalid }),
       /HEX/,
     );
   }
-  saveSiteInfo(state, legacy, { ...state.siteInfo.draft, brandColors: ["#ABCDEF", "#123456"] });
+  saveSiteInfo(state, legacy, { ...state.siteInfo.draft, brandColors: ["#ABCDEF", "#123456", "#010203"] });
   saveSiteInfo(state, legacy, { ...oldEditor, email: "legacy@example.com" });
   assert.equal(legacy.settings.brand_colors, undefined);
   const published = publishedContent(state, legacy);
-  assert.deepEqual(published.settings.brand_colors, ["#abcdef", "#123456"]);
+  assert.deepEqual(published.settings.brand_colors, ["#abcdef", "#123456", "#010203"]);
   assert.deepEqual(published.settings.brand_logos, legacy.settings.brand_logos);
   assert.equal(published.sponsors.inquiry.contact.email, "legacy@example.com");
-  assert.equal(markPublished(state, published).siteInfo, undefined);
+  const next = markPublished(state, published);
+  assert.equal(next.siteInfo, undefined);
+  saveSiteInfo(next, published, { ...readSiteInfo(published), brandColors: ["#123456"] });
+  assert.deepEqual(publishedContent(next, published).settings.brand_colors, ["#123456"]);
+  saveSiteInfo(next, published, { ...readSiteInfo(published), brandColors: [] });
+  const empty = publishedContent(next, published);
+  assert.deepEqual(empty.settings.brand_colors, []);
+  assert.deepEqual(readSiteInfo(empty).brandColors, []);
   assert.throws(
     () => validateContent({ ...published, settings: { ...published.settings, brand_colors: ["red"] } }),
     /brand_colors/,

@@ -77,10 +77,9 @@ export const brandLogosSchema = z.array(z.object({
   surface: z.enum(["light", "dark"]),
 })).refine((logos) => new Set(logos.map((logo) => logo.id)).size === logos.length);
 
-/** @type {[string, string]} */
 export const defaultBrandColors = ["#79c3a0", "#dbe46e"];
 const brandColorSchema = z.string().length(7).regex(/^#[0-9a-f]{6}$/i).toLowerCase();
-export const brandColorsSchema = z.tuple([brandColorSchema, brandColorSchema]);
+export const brandColorsSchema = z.array(brandColorSchema);
 
 /** @param {{file: string, preview?: string}[] | undefined} logos */
 export function brandLogoFiles(logos) {

@@ -567,9 +567,9 @@
 }
 .admin-brand-color-controls {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   gap: 8px;
-  max-width: 220px;
+  max-width: 270px;
 }
 .admin-shell .admin-field .admin-brand-color-controls input[type="color"] {
   padding: 4px;

@@ -90,7 +90,7 @@ export function validateContent(data, {root = process.cwd(), fileExists = exists
   }
   url(data.settings.site_url, 'site_url');
   requireValue(siteInfoSchema.shape.homeStats.safeParse(data.settings.home_stats ?? []).success, 'home_stats: 통계 카드의 제목과 표시값을 확인하세요');
-  requireValue(brandColorsSchema.safeParse(data.settings.brand_colors ?? defaultBrandColors).success, 'brand_colors: 6자리 HEX 코드 두 개가 필요합니다');
+  requireValue(brandColorsSchema.safeParse(data.settings.brand_colors ?? defaultBrandColors).success, 'brand_colors: 각 색상은 6자리 HEX 코드여야 합니다');
   const logos = brandLogosSchema.safeParse(data.settings.brand_logos ?? []);
   requireValue(logos.success, 'brand_logos: 로고 이름과 다운로드 파일을 확인하세요');
   for (const logo of logos.data ?? []) {

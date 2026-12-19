@@ -73,7 +73,7 @@ export function SiteInfoEditor({
                 <dt>회장 링크</dt><dd>{published.president.url || "—"}</dd>
                 <dt>공개 문의 이메일</dt><dd>{published.email}</dd>
                 <dt>지원하기 링크</dt><dd>{published.applicationURL}</dd>
-                <dt>루덴스 컬러</dt><dd>{published.brandColors.join(", ")}</dd>
+                <dt>루덴스 컬러</dt><dd>{published.brandColors.join(", ") || "등록된 컬러 없음"}</dd>
                 {published.homeStats.map(({ label, value }, index) => (
                   <Fragment key={index}>
                     <dt>{label}</dt><dd>{value}</dd>
@@ -185,31 +185,54 @@ export function SiteInfoEditor({
         )}
         {section === "logos" && (
           <>
-            <fieldset className="admin-field-row" disabled={readOnly}>
+            <fieldset disabled={readOnly}>
               <legend>루덴스 컬러</legend>
-              {value.brandColors.map((color, index) => (
-                <div className="admin-field" key={index}>
-                  <label htmlFor={`brand-color-${index}`}>컬러 {index + 1} HEX 코드</label>
-                  <div className="admin-brand-color-controls">
-                    <input
-                      type="color"
-                      aria-label={`컬러 ${index + 1} 선택`}
-                      value={color.length === 7 && brandColorPattern.test(color) ? color.toLowerCase() : "#000000"}
-                      onChange={(event) => updateBrandColor(index, event.target.value)}
-                    />
-                    <input
-                      id={`brand-color-${index}`}
-                      type="text"
-                      required
-                      maxLength={7}
-                      pattern={brandColorPattern.source}
-                      title="#으로 시작하는 6자리 HEX 코드"
-                      value={color}
-                      onChange={(event) => updateBrandColor(index, event.target.value)}
-                    />
+              <div className="admin-repeat-heading">
+                <button
+                  type="button"
+                  className="admin-button admin-secondary"
+                  onClick={() => onChange({ ...value, brandColors: [...value.brandColors, "#000000"] })}
+                >
+                  + 컬러 추가
+                </button>
+              </div>
+              {value.brandColors.length === 0 && <p className="admin-help">등록된 컬러가 없습니다.</p>}
+              <div className="admin-field-row">
+                {value.brandColors.map((color, index) => (
+                  <div className="admin-field" key={index}>
+                    <label htmlFor={`brand-color-${index}`}>컬러 {index + 1} HEX 코드</label>
+                    <div className="admin-brand-color-controls">
+                      <input
+                        type="color"
+                        aria-label={`컬러 ${index + 1} 선택`}
+                        value={color.length === 7 && brandColorPattern.test(color) ? color.toLowerCase() : "#000000"}
+                        onChange={(event) => updateBrandColor(index, event.target.value)}
+                      />
+                      <input
+                        id={`brand-color-${index}`}
+                        type="text"
+                        required
+                        maxLength={7}
+                        pattern={brandColorPattern.source}
+                        title="#으로 시작하는 6자리 HEX 코드"
+                        value={color}
+                        onChange={(event) => updateBrandColor(index, event.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className="admin-button admin-quiet"
+                        aria-label={`컬러 ${index + 1} 삭제`}
+                        onClick={() => onChange({
+                          ...value,
+                          brandColors: value.brandColors.filter((_, position) => position !== index),
+                        })}
+                      >
+                        삭제
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </fieldset>
             <BrandLogosEditor
               logos={value.logos}

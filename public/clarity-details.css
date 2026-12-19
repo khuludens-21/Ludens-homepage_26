@@ -922,6 +922,12 @@ body:is(.page-project, .page-activity, .page-sponsor, .page-join) {
   margin: 0;
   padding: 0;
 }
+@media (min-width: 980px) {
+  .brand-color-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 776px;
+  }
+}
 .brand-color-swatch {
   display: block;
   height: 64px;

@@ -76,7 +76,7 @@ export type SiteInfo = {
   applicationURL: string;
   homeStats: { label: string; value: string }[];
   logos: BrandLogo[];
-  brandColors: [string, string];
+  brandColors: string[];
 };
 export type WorkspaceConflict = { key: string; title: string; missingMedia?: string[] };
 export type Workspace = {

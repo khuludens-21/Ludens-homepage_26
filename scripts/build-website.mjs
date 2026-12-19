@@ -150,6 +150,7 @@ const definitions = {
   sponsor: [sections.sponsor.title, sections.sponsor.description, 'sponsor-body', { SPONSORS: sponsorCards() }],
   join: [sections.join.title, '루덴스 공식 지원서와 문의 채널을 안내합니다.', 'join-body', {}],
   logos: ['루덴스 로고 다운로드', '루덴스 공식 로고의 Adobe Illustrator 원본과 브랜드 컬러, 로고 사용 안내를 확인할 수 있습니다.', 'logos-body', {
+    BRAND_COLORS_HIDDEN: brandColors.length ? '' : ' hidden',
     BRAND_COLORS: brandColors.map((color) => `<li>
       <span class="brand-color-swatch" style="background-color: ${color}" aria-hidden="true"></span>
       <code>${color}</code>
