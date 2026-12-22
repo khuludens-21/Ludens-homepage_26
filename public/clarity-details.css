@@ -908,6 +908,12 @@ body:is(.page-project, .page-activity, .page-sponsor, .page-join) {
   overflow-wrap: anywhere;
 }
 .logo-downloads .text-link { gap: 8px; }
+.logo-design-credit {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--theme-secondary, #575757);
+}
+.logo-design-credit a { text-decoration: underline; text-underline-offset: 4px; }
 .brand-colors { margin-bottom: clamp(32px, 5vw, 56px); }
 .brand-section-title {
   margin-bottom: 16px;

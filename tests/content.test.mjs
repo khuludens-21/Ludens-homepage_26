@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {validateContent} from '../website/lib/validate-content.mjs';
+import {readLogoDesignCredits,readSiteCredits} from '../website/lib/admin-model.mjs';
 import {renderArchiveCard,renderActivityCard,renderProjectDetail,renderAwardCard,safeURL,escapeHTML} from '../public/site-markup.mjs';
 import {youtubeVideoID} from '../public/detail-content.mjs';
 
@@ -100,9 +101,18 @@ test('public templates use the same editable site information', () => {
   const pages = JSON.parse(readFileSync(new URL('../src/generated/website-pages.json', import.meta.url), 'utf8'));
   const { president, inquiry, sponsors, application } = source.sponsors;
   const form = escapeHTML(application.url);
+  const creditsMarkup = (credits) => credits.map(({ name, url }) => url
+    ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(name)}</a>`
+    : escapeHTML(name)).join(', ');
+  const designers = creditsMarkup(readLogoDesignCredits(source.settings));
+  const creators = creditsMarkup(readSiteCredits(source.settings));
+  if (designers) assert.ok(pages.logos.html.includes(`<p class="logo-design-credit">Designed by ${designers}</p>`));
+  else assert.doesNotMatch(pages.logos.html, /class="logo-design-credit"/);
+  assert.doesNotMatch(pages.home.html, /class="logo-design-credit"/);
   for (const {html} of Object.values(pages)) {
-    assert.ok(html.includes(`<span>회장 <a href="${president.url}"`));
-    assert.ok(html.includes(`>${president.name}</a></span>`));
+    if (creators) assert.ok(html.includes(`<span>Created by ${creators}</span>`));
+    else assert.ok(!html.includes('<span>Created by '));
+    assert.ok(html.includes(`<span>회장 ${creditsMarkup([president])}</span>`));
     assert.ok(html.includes(`href="${form}" class="header-join"`));
     assert.ok(html.includes(`class="menu-apply primary-action" href="${form}"`));
   }

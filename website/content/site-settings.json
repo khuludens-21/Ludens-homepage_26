@@ -21,6 +21,11 @@
     { "label": "누적 부원 수", "value": "350명+" }
   ],
   "brand_colors": ["#79c3a0", "#dbe46e"],
+  "logo_design_credits": [
+    { "name": "이윤아", "url": "" },
+    { "name": "신동준", "url": "" }
+  ],
+  "site_credits": [{ "name": "최현아", "url": "" }],
   "brand_logos": [
     {
       "id": "controller-mono",

@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { validateContent } from '../website/lib/validate-content.mjs';
-import { brandColorsSchema, defaultBrandColors } from '../website/lib/admin-model.mjs';
+import { brandColorsSchema, defaultBrandColors, readLogoDesignCredits, readSiteCredits } from '../website/lib/admin-model.mjs';
 import { projectGenreLabels } from '../website/lib/project-genres.mjs';
 import { createHeroBootstrap } from '../website/lib/hero-bootstrap.mjs';
 import { homeActivityImages } from '../website/lib/home-activity-images.mjs';
@@ -58,6 +58,10 @@ const activitySummaries = runtimeActivities.map(({
 const template = name => read(`website/src/${name}.html`);
 const contact = sponsors.inquiry.contact;
 const president = sponsors.president;
+const creditName = ({ name, url }) => url
+  ? `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(name)}</a>`
+  : escape(name);
+const siteCredits = readSiteCredits(settings);
 const shared = {
   ...Object.fromEntries(Object.entries(sections).flatMap(([key, section]) => [
     [`${key.toUpperCase()}_TITLE`, escape(section.title)],
@@ -65,9 +69,8 @@ const shared = {
     [`${key.toUpperCase()}_HOME_DESCRIPTION`, escape(section.home_description ?? section.description)],
   ])),
   FORM: escape(sponsors.application.url), EMAIL: escape(contact.email),
-  PRESIDENT_CREDIT: president?.name ? `<span>회장 ${president.url
-    ? `<a href="${escape(president.url)}" target="_blank" rel="noopener noreferrer">${escape(president.name)}</a>`
-    : escape(president.name)}</span>` : '',
+  SITE_CREDIT: siteCredits.length ? `<span>Created by ${siteCredits.map(creditName).join(', ')}</span>` : '',
+  PRESIDENT_CREDIT: president?.name ? `<span>회장 ${creditName(president)}</span>` : '',
   PHONE: escape(contact.phone), KAKAO: escape(contact.kakao),
   NOTION: escape(sponsors.external_channels.notion_header),
   INSTAGRAM: escape(sponsors.external_channels.instagram),
@@ -101,6 +104,7 @@ const homeProjects = [...settings.featured_projects.map(id => {
 }).join('');
 const stats = (settings.home_stats || []).map(item => `<div class="home-stat"><dt>${escape(item.label)}</dt><dd>${escape(item.value)}</dd></div>`).join('');
 const brandColors = brandColorsSchema.parse(settings.brand_colors ?? defaultBrandColors);
+const logoDesignCredits = readLogoDesignCredits(settings);
 const logoCards = (settings.brand_logos ?? []).map(({ name, file, filename, preview, surface }) => {
   const originalPreview = preview === '/assets/brand/ludens-controller-mono.png';
   const artwork = preview
@@ -150,6 +154,8 @@ const definitions = {
   sponsor: [sections.sponsor.title, sections.sponsor.description, 'sponsor-body', { SPONSORS: sponsorCards() }],
   join: [sections.join.title, '루덴스 공식 지원서와 문의 채널을 안내합니다.', 'join-body', {}],
   logos: ['루덴스 로고 다운로드', '루덴스 공식 로고의 Adobe Illustrator 원본과 브랜드 컬러, 로고 사용 안내를 확인할 수 있습니다.', 'logos-body', {
+    LOGO_DESIGN_CREDIT: logoDesignCredits.length
+      ? `<p class="logo-design-credit">Designed by ${logoDesignCredits.map(creditName).join(', ')}</p>` : '',
     BRAND_COLORS_HIDDEN: brandColors.length ? '' : ' hidden',
     BRAND_COLORS: brandColors.map((color) => `<li>
       <span class="brand-color-swatch" style="background-color: ${color}" aria-hidden="true"></span>

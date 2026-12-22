@@ -69,14 +69,17 @@ export type BrandLogo = {
   preview?: string;
   surface: "light" | "dark";
 };
+export type Credit = { name: string; url: string };
 export type SiteInfo = {
-  president: { name: string; url: string };
+  president: Credit;
   email: string;
   sponsors: Sponsor[];
   applicationURL: string;
   homeStats: { label: string; value: string }[];
   logos: BrandLogo[];
   brandColors: string[];
+  logoDesignCredits: Credit[];
+  siteCredits: Credit[];
 };
 export type WorkspaceConflict = { key: string; title: string; missingMedia?: string[] };
 export type Workspace = {

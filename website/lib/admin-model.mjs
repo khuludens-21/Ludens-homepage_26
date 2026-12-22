@@ -80,6 +80,28 @@ export const brandLogosSchema = z.array(z.object({
 export const defaultBrandColors = ["#79c3a0", "#dbe46e"];
 const brandColorSchema = z.string().length(7).regex(/^#[0-9a-f]{6}$/i).toLowerCase();
 export const brandColorsSchema = z.array(brandColorSchema);
+const legacyLogoDesignCreditSchema = z.string().trim().max(200);
+export const creditListSchema = z.array(z.object({
+  name: short,
+  url: z.string().trim().pipe(z.literal("").or(siteURL)),
+}));
+
+function creditsFromNames(names, existing = []) {
+  if (names === existing.map(({ name }) => name).join(", ")) return existing;
+  return names.split(",").map((name) => name.trim()).filter(Boolean).map((name) => ({
+    name,
+    url: existing.find((credit) => credit.name === name)?.url ?? "",
+  }));
+}
+
+export function readLogoDesignCredits(settings) {
+  return creditListSchema.parse(settings.logo_design_credits ??
+    creditsFromNames(legacyLogoDesignCreditSchema.parse(settings.logo_design_credit ?? "")));
+}
+
+export function readSiteCredits(settings) {
+  return creditListSchema.parse(settings.site_credits ?? [{ name: "최현아", url: "" }]);
+}
 
 /** @param {{file: string, preview?: string}[] | undefined} logos */
 export function brandLogoFiles(logos) {
@@ -102,6 +124,9 @@ export const siteInfoSchema = z.object({
   homeStats: z.array(z.object({ label: short, value: short })).optional(),
   logos: brandLogosSchema.optional(),
   brandColors: brandColorsSchema.optional(),
+  logoDesignCredit: legacyLogoDesignCreditSchema.optional(),
+  logoDesignCredits: creditListSchema.optional(),
+  siteCredits: creditListSchema.optional(),
 });
 const date = z
   .string()
@@ -411,6 +436,8 @@ export function countPendingChanges(state) {
 }
 export function readSiteInfo(source, draft = {}) {
   const content = source.sponsors;
+  const { logoDesignCredit, ...currentDraft } = draft;
+  const logoDesignCredits = readLogoDesignCredits(source.settings);
   return {
     president: {
       name: content.president?.name ?? "",
@@ -425,14 +452,21 @@ export function readSiteInfo(source, draft = {}) {
     homeStats: (source.settings.home_stats ?? []).map(({ label, value }) => ({ label, value })),
     logos: brandLogosSchema.parse(source.settings.brand_logos ?? []),
     brandColors: brandColorsSchema.parse(source.settings.brand_colors ?? defaultBrandColors),
-    ...draft,
+    logoDesignCredits: logoDesignCredit === undefined
+      ? logoDesignCredits : creditsFromNames(logoDesignCredit, logoDesignCredits),
+    siteCredits: readSiteCredits(source.settings),
+    ...currentDraft,
   };
 }
 export function siteInfoHasConflict(state, source) {
   const saved = state.siteInfo;
   if (!saved) return false;
   // Older drafts only hashed the fields that were editable at the time.
-  const baseline = Object.fromEntries(Object.entries(readSiteInfo(source))
+  const published = readSiteInfo(source);
+  const logoDesignCredit = source.settings.logo_design_credits === undefined
+    ? legacyLogoDesignCreditSchema.parse(source.settings.logo_design_credit ?? "")
+    : published.logoDesignCredits.map(({ name }) => name).join(", ");
+  const baseline = Object.fromEntries(Object.entries({ ...published, logoDesignCredit })
     .filter(([key]) => Object.hasOwn(saved.draft, key)));
   return saved.baseline !== digest(baseline);
 }
@@ -447,6 +481,8 @@ export function saveSiteInfo(state, source, input) {
       throw new AdminError("다운로드할 로고의 이름, AI 파일과 미리보기 설정을 확인하세요.");
     if (parsed.error.issues.some(({ path }) => path[0] === "brandColors"))
       throw new AdminError("루덴스 컬러는 #으로 시작하는 6자리 HEX 코드로 입력하세요.");
+    if (parsed.error.issues.some(({ path }) => ["logoDesignCredit", "logoDesignCredits", "siteCredits"].includes(String(path[0]))))
+      throw new AdminError("크레딧 이름과 링크를 확인하세요. 링크는 http:// 또는 https:// 주소를 입력하세요.");
     throw new AdminError("회장 이름과 링크, 문의 이메일, 후원사 이름·웹 주소·로고를 확인하세요.");
   }
   const published = readSiteInfo(source);
@@ -456,7 +492,12 @@ export function saveSiteInfo(state, source, input) {
     throw new AdminError("홈 통계 카드 개수를 확인하세요.");
   const logos = parsed.data.logos ?? state.siteInfo?.draft.logos ?? published.logos;
   const brandColors = parsed.data.brandColors ?? state.siteInfo?.draft.brandColors ?? published.brandColors;
-  const draft = { ...published, ...parsed.data, homeStats, logos, brandColors };
+  const { logoDesignCredit, ...inputDraft } = parsed.data;
+  const saved = readSiteInfo(source, state.siteInfo?.draft);
+  const logoDesignCredits = inputDraft.logoDesignCredits ?? (logoDesignCredit === undefined
+    ? saved.logoDesignCredits : creditsFromNames(logoDesignCredit, saved.logoDesignCredits));
+  const siteCredits = inputDraft.siteCredits ?? saved.siteCredits;
+  const draft = { ...published, ...inputDraft, homeStats, logos, brandColors, logoDesignCredits, siteCredits };
   const baseline = digest(published);
   if (digest(draft) === baseline) delete state.siteInfo;
   else {
@@ -705,6 +746,12 @@ export function publishedContent(workspace, source, plan = planWorkspace(workspa
       ...(siteInfo && (source.settings.brand_colors !== undefined ||
         !isDeepStrictEqual(siteInfo.brandColors, defaultBrandColors)) && {
         brand_colors: siteInfo.brandColors,
+      }),
+      ...(siteInfo && !isDeepStrictEqual(siteInfo.logoDesignCredits, readLogoDesignCredits(source.settings)) && {
+        logo_design_credits: siteInfo.logoDesignCredits,
+      }),
+      ...(siteInfo && !isDeepStrictEqual(siteInfo.siteCredits, readSiteCredits(source.settings)) && {
+        site_credits: siteInfo.siteCredits,
       }),
       ...(siteInfo?.homeStats.length && {
         home_stats: siteInfo.homeStats.map((stat, index) => ({

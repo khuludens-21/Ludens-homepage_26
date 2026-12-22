@@ -301,6 +301,69 @@ test("brand colors publish normalized HEX codes and preserve legacy site info dr
   );
 });
 
+test("linked credits publish by person and preserve earlier logo credit drafts", () => {
+  const fixture = structuredClone(source);
+  const logoDesignCredits = [{ name: "이윤아", url: "" }, { name: "신동준", url: "" }];
+  const siteCredits = [{ name: "최현아", url: "" }];
+  fixture.settings.logo_design_credits = logoDesignCredits;
+  fixture.settings.site_credits = siteCredits;
+  const state = seedWorkspace(fixture);
+  const oldEditor = { ...readSiteInfo(fixture), logoDesignCredit: "이윤아, 신동준" };
+  delete oldEditor.logoDesignCredits;
+  delete oldEditor.siteCredits;
+  const legacySource = structuredClone(fixture);
+  delete legacySource.settings.logo_design_credits;
+  delete legacySource.settings.site_credits;
+  legacySource.settings.logo_design_credit = oldEditor.logoDesignCredit;
+  assert.deepEqual(readSiteInfo(legacySource).logoDesignCredits, logoDesignCredits);
+  assert.deepEqual(readSiteInfo(legacySource).siteCredits, siteCredits);
+
+  state.siteInfo = {
+    baseline: digest(oldEditor),
+    draft: { ...oldEditor, logoDesignCredit: "이윤아, 신동준, 추가 이름" },
+  };
+  assert.equal(siteInfoHasConflict(state, fixture), false);
+  assert.deepEqual(publishedContent(state, fixture).settings.logo_design_credits, [
+    ...logoDesignCredits, { name: "추가 이름", url: "" },
+  ]);
+
+  assert.throws(
+    () => saveSiteInfo(state, fixture, {
+      ...oldEditor,
+      siteCredits: [{ name: "최현아", url: "mailto:example@example.com" }],
+    }),
+    /크레딧/,
+  );
+  const linkedLogos = [
+    { name: "이윤아", url: "https://example.com/yuna" },
+    { name: "신동준", url: "https://example.com/dongjun" },
+  ];
+  const linkedSite = [{ name: "최현아", url: "https://example.com/site" }];
+  saveSiteInfo(state, fixture, { ...oldEditor, logoDesignCredits: linkedLogos, siteCredits: linkedSite });
+  saveSiteInfo(state, fixture, oldEditor);
+  assert.deepEqual(fixture.settings.logo_design_credits, logoDesignCredits);
+  const published = publishedContent(state, fixture);
+  assert.deepEqual(published.settings.logo_design_credits, linkedLogos);
+  assert.deepEqual(published.settings.site_credits, linkedSite);
+  assert.deepEqual(published.sponsors.president, fixture.sponsors.president);
+
+  const next = markPublished(state, published);
+  assert.equal(next.siteInfo, undefined);
+  saveSiteInfo(next, published, { ...readSiteInfo(published), logoDesignCredits: [], siteCredits: [] });
+  assert.deepEqual(publishedContent(next, published).settings.logo_design_credits, []);
+  assert.deepEqual(publishedContent(next, published).settings.site_credits, []);
+});
+
+test("an unchanged legacy credit field preserves linked names containing commas", () => {
+  const fixture = structuredClone(source);
+  fixture.settings.logo_design_credits = [{ name: "Studio A, Ltd.", url: "https://example.com/studio" }];
+  const state = seedWorkspace(fixture);
+  const oldEditor = { ...readSiteInfo(fixture), logoDesignCredit: "Studio A, Ltd." };
+  delete oldEditor.logoDesignCredits;
+  saveSiteInfo(state, fixture, { ...oldEditor, email: "updated@example.com" });
+  assert.deepEqual(publishedContent(state, fixture).settings.logo_design_credits, fixture.settings.logo_design_credits);
+});
+
 test("a site info payload from an older editor tab preserves current statistics", () => {
   const state = seedWorkspace(source);
   const published = readSiteInfo(source);

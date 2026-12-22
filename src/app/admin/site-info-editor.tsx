@@ -2,9 +2,10 @@
 import type { FormEvent } from "react";
 import { Fragment } from "react";
 import { adminImageURL } from "@/lib/admin/media-url";
-import type { SiteInfo } from "@/lib/admin/types";
+import type { Credit, SiteInfo } from "@/lib/admin/types";
 import type { AdminImageUpload } from "./editor-types";
 import { BrandLogosEditor } from "./brand-logos-editor";
+import { CreditsEditor } from "./credits-editor";
 import { SponsorsEditor } from "./sponsors-editor";
 
 export const siteInfoSections = {
@@ -14,6 +15,8 @@ export const siteInfoSections = {
 };
 export type SiteInfoSection = keyof typeof siteInfoSections;
 const brandColorPattern = /^#[0-9a-fA-F]{6}$/;
+const describeCredits = (credits: Credit[]) =>
+  credits.map(({ name, url }) => url ? `${name} (${url})` : name).join(", ") || "—";
 
 export function SiteInfoEditor({
   section,
@@ -74,6 +77,8 @@ export function SiteInfoEditor({
                 <dt>공개 문의 이메일</dt><dd>{published.email}</dd>
                 <dt>지원하기 링크</dt><dd>{published.applicationURL}</dd>
                 <dt>루덴스 컬러</dt><dd>{published.brandColors.join(", ") || "등록된 컬러 없음"}</dd>
+                <dt>사이트 제작자 크레딧</dt><dd>{describeCredits(published.siteCredits)}</dd>
+                <dt>로고 크레딧</dt><dd>{describeCredits(published.logoDesignCredits)}</dd>
                 {published.homeStats.map(({ label, value }, index) => (
                   <Fragment key={index}>
                     <dt>{label}</dt><dd>{value}</dd>
@@ -175,6 +180,14 @@ export function SiteInfoEditor({
             ))}
           </fieldset>
         )}
+        {section === "general" && (
+          <CreditsEditor
+            title="사이트 제작자 크레딧"
+            credits={value.siteCredits}
+            disabled={readOnly}
+            onChange={(siteCredits) => onChange({ ...value, siteCredits })}
+          />
+        )}
         {section === "sponsors" && (
           <SponsorsEditor
             sponsors={value.sponsors}
@@ -240,6 +253,12 @@ export function SiteInfoEditor({
               onChange={(logos) => onChange({ ...value, logos })}
               onUpload={onUpload}
               onUploadLogo={onUploadLogo}
+            />
+            <CreditsEditor
+              title="로고 크레딧"
+              credits={value.logoDesignCredits}
+              disabled={readOnly}
+              onChange={(logoDesignCredits) => onChange({ ...value, logoDesignCredits })}
             />
           </>
         )}

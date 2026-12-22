@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { parseProjectGenres, projectGenreLabels } from './project-genres.mjs';
-import { brandColorsSchema, brandLogosSchema, defaultBrandColors, descriptionBlocksSchema, siteInfoSchema } from './admin-model.mjs';
+import { brandColorsSchema, brandLogosSchema, creditListSchema, defaultBrandColors, descriptionBlocksSchema, siteInfoSchema } from './admin-model.mjs';
 import { homeActivityImages } from './home-activity-images.mjs';
 
 /** @param {any} data @param {{root?: string, fileExists?: typeof existsSync}} [options] */
@@ -91,6 +91,10 @@ export function validateContent(data, {root = process.cwd(), fileExists = exists
   url(data.settings.site_url, 'site_url');
   requireValue(siteInfoSchema.shape.homeStats.safeParse(data.settings.home_stats ?? []).success, 'home_stats: 통계 카드의 제목과 표시값을 확인하세요');
   requireValue(brandColorsSchema.safeParse(data.settings.brand_colors ?? defaultBrandColors).success, 'brand_colors: 각 색상은 6자리 HEX 코드여야 합니다');
+  requireValue(siteInfoSchema.shape.logoDesignCredit.safeParse(data.settings.logo_design_credit).success, 'logo_design_credit: 로고 디자이너 이름은 200자 이내여야 합니다');
+  for (const field of ['logo_design_credits', 'site_credits']) {
+    requireValue(creditListSchema.optional().safeParse(data.settings[field]).success, `${field}: 크레딧 이름과 링크를 확인하세요`);
+  }
   const logos = brandLogosSchema.safeParse(data.settings.brand_logos ?? []);
   requireValue(logos.success, 'brand_logos: 로고 이름과 다운로드 파일을 확인하세요');
   for (const logo of logos.data ?? []) {
